@@ -4,17 +4,17 @@
 winexe
 C#
 .cs
-C:\Users\User\Documents\C_sharp\Darbini\Trader\Trader\obj\Debug\
+C:\Users\araja\source\repos\Trader\Trader\obj\Debug\
 Trader
 none
 false
 DEBUG;TRACE
-C:\Users\User\Documents\C_sharp\Darbini\Trader\Trader\App.xaml
-6-584377041
+C:\Users\araja\source\repos\Trader\Trader\App.xaml
+61439379611
 
-22245115859
-16960957094
-Controls\GameControl.xaml;Controls\MainControl.xaml;MainWindow.xaml;Styles\BorderStyles.xaml;Styles\ButtonStyles.xaml;Styles\TextStyles.xaml;
+381292625150
+21991120212
+UI\Views\GameControl.xaml;UI\Views\MainControl.xaml;UI\MainWindow.xaml;UI\Styles\BorderStyles.xaml;UI\Styles\ButtonStyles.xaml;UI\Styles\TextStyles.xaml;
 
 False
 

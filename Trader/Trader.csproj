@@ -38,12 +38,27 @@
     <ApplicationIcon>favicon %28basket%29.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.11.0.0\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection, Version=11.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.11.0.0\lib\net462\Microsoft.Extensions.DependencyInjection.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.Abstractions.11.0.0\lib\net462\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
     <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.1.2\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.4.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.6.3\lib\net462\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
     <Reference Include="Microsoft.CSharp" />
@@ -63,15 +78,15 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
-    <Page Include="Controls\GameControl.xaml">
+    <Page Include="UI\Views\GameControl.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Controls\MainControl.xaml">
+    <Page Include="UI\Views\MainControl.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="MainWindow.xaml">
+    <Page Include="UI\MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -79,39 +94,55 @@
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Controls\GameControl.cs" />
-    <Compile Include="Controls\GameControl.xaml.cs">
+    <Compile Include="Business\Accountant\AccountService.cs" />
+    <Compile Include="Business\City\Enums.cs" />
+    <Compile Include="Business\City\Services\CityService.cs" />
+    <Compile Include="Business\Events\Services\EventService.cs" />
+    <Compile Include="Business\Game\Models\GameState.cs" />
+    <Compile Include="Business\Game\Models\SavedGame.cs" />
+    <Compile Include="Business\Game\Services\GameService.cs" />
+    <Compile Include="Business\Player\Models\Player.cs" />
+    <Compile Include="Business\Pricing\PricingService.cs" />
+    <Compile Include="Business\Product\Enums.cs" />
+    <Compile Include="Business\Product\Models\Product.cs" />
+    <Compile Include="Business\Product\Services\InventoryService.cs" />
+    <Compile Include="Business\Statistics\Services\BestScoreService.cs" />
+    <Compile Include="Engine\GameEngine.cs" />
+    <Compile Include="Engine\Models\TradeResult.cs" />
+    <Compile Include="UI\Messages\Enums.cs" />
+    <Compile Include="UI\Messages\GameMessage.cs" />
+    <Compile Include="UI\Converters\FreshnessToBrushConverter.cs" />
+    <Compile Include="UI\Models\GameViewModel.cs" />
+    <Compile Include="UI\Models\InventorySlotViewModel.cs" />
+    <Compile Include="UI\Models\ObservableObject.cs" />
+    <Compile Include="UI\Models\OfferSlotViewModel.cs" />
+    <Compile Include="UI\Models\RelayCommand.cs" />
+    <Compile Include="UI\Views\GameControl.xaml.cs">
       <DependentUpon>GameControl.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Controls\MainControl.xaml.cs">
+    <Compile Include="UI\Views\MainControl.xaml.cs">
       <DependentUpon>MainControl.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Lib\Account.cs" />
-    <Compile Include="Lib\BestScoreInfo.cs" />
-    <Compile Include="Lib\BestScoreService.cs" />
-    <Compile Include="Lib\City.cs" />
-    <Compile Include="Lib\CityEvent.cs" />
-    <Compile Include="Lib\CityEventLibrary.cs" />
-    <Compile Include="Lib\Enums.cs" />
-    <Compile Include="Lib\GameState.cs" />
-    <Compile Include="Lib\Helper.cs" />
-    <Compile Include="Lib\Json.cs" />
-    <Compile Include="Lib\MessageService.cs" />
-    <Compile Include="Lib\Product.cs" />
-    <Compile Include="Lib\SavedGame.cs" />
-    <Compile Include="MainWindow.xaml.cs">
+    <Compile Include="Business\Accountant\Account.cs" />
+    <Compile Include="Business\Statistics\Models\BestScoreInfo.cs" />
+    <Compile Include="Business\City\Models\City.cs" />
+    <Compile Include="Business\Events\Models\CityEvent.cs" />
+    <Compile Include="Business\Events\Config\CityEventLibrary.cs" />
+    <Compile Include="Infrastructure\Json.cs" />
+    <Compile Include="UI\Messages\MessageService.cs" />
+    <Compile Include="UI\MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
-    <Page Include="Styles\BorderStyles.xaml">
+    <Page Include="UI\Styles\BorderStyles.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Styles\ButtonStyles.xaml">
+    <Page Include="UI\Styles\ButtonStyles.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Styles\TextStyles.xaml">
+    <Page Include="UI\Styles\TextStyles.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -144,74 +175,79 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Assets\Images\BreadPretzel.png" />
+    <Resource Include="UI\Assets\Images\BreadPretzel.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Assets\Images\Cheese.png" />
+    <Resource Include="UI\Assets\Images\Cheese.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Assets\Images\Cherry.png" />
+    <Resource Include="UI\Assets\Images\Cherry.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Assets\Images\CocaCola.png" />
+    <Resource Include="UI\Assets\Images\CocaCola.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Assets\Images\Decrease.png" />
+    <Resource Include="UI\Assets\Images\Decrease.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Assets\Images\Fish.png" />
+    <Resource Include="UI\Assets\Images\Fish.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Assets\Images\Increase.png" />
+    <Resource Include="UI\Assets\Images\Increase.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Assets\Images\Lemon.png" />
+    <Resource Include="UI\Assets\Images\Lemon.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Assets\Images\MapleSyrup.png" />
+    <Resource Include="UI\Assets\Images\MapleSyrup.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Assets\Images\Orange.png" />
+    <Resource Include="UI\Assets\Images\Orange.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Assets\Images\Passionfruit.png" />
+    <Resource Include="UI\Assets\Images\Passionfruit.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Assets\Images\Pomegranate.png" />
+    <Resource Include="UI\Assets\Images\Pomegranate.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Assets\Images\Strawberry.png" />
+    <Resource Include="UI\Assets\Images\Strawberry.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Assets\Images\Watermelon.png" />
+    <Resource Include="UI\Assets\Images\Watermelon.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Assets\Backgrounds\Beautiful city.jpeg" />
+    <Resource Include="UI\Assets\Backgrounds\Beautiful city.jpeg" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Assets\Icons\Designer.png" />
+    <Resource Include="UI\Assets\Icons\Designer.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Assets\Icons\favicon %28basket%29.ico" />
+    <Resource Include="UI\Assets\Icons\favicon %28basket%29.ico" />
   </ItemGroup>
   <ItemGroup>
     <Resource Include="favicon %28basket%29.ico" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Assets\Images\NewYork.png" />
+    <Resource Include="UI\Assets\Images\NewYork.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Assets\Images\Amsterdam.png" />
-    <Resource Include="Assets\Images\Berlin.png" />
-    <Resource Include="Assets\Images\London.png" />
-    <Resource Include="Assets\Images\Milan.png" />
-    <Resource Include="Assets\Images\Paris.png" />
-    <Resource Include="Assets\Images\Riga.png" />
-    <Resource Include="Assets\Images\Rome.png" />
-    <Resource Include="Assets\Images\Tokyo.png" />
+    <Resource Include="UI\Assets\Images\Amsterdam.png" />
+    <Resource Include="UI\Assets\Images\Berlin.png" />
+    <Resource Include="UI\Assets\Images\London.png" />
+    <Resource Include="UI\Assets\Images\Milan.png" />
+    <Resource Include="UI\Assets\Images\Paris.png" />
+    <Resource Include="UI\Assets\Images\Riga.png" />
+    <Resource Include="UI\Assets\Images\Rome.png" />
+    <Resource Include="UI\Assets\Images\Tokyo.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Assets\Images\Sydney.png" />
+    <Resource Include="UI\Assets\Images\Sydney.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Business\Acchievements\" />
+    <Folder Include="Business\Geography\" />
+    <Folder Include="Data\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
