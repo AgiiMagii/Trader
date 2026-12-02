@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Trader.Business.Accountant;
 using Trader.Business.Cities;
 using Trader.Business.Events;
@@ -8,9 +9,11 @@ using Trader.Business.Game;
 using Trader.Business.Players;
 using Trader.Business.Pricing;
 using Trader.Business.Products;
+using Trader.Business.Products.Models;
 using Trader.Business.Statistics;
+using Trader.Business.Travel;
 using Trader.Engine.Models;
-using Trader.Lib;
+using Trader.UI.Messages;
 
 namespace Trader.Engine
 {
@@ -21,36 +24,44 @@ namespace Trader.Engine
         private readonly AccountService accountService;
         private readonly PricingService pricingService;
         private readonly CityService cityService;
-        private readonly InventoryService inventoryService;
+        private readonly ProductService productService;
         private readonly EventService eventService;
         private readonly BestScoreService bestScoreService;
         private readonly GameService gameService;
+        private readonly TravelService travelService;
         private readonly Player player = new Player();
-        private List<Product> cityOffers = new List<Product>();
+        private Dictionary<string, CityMarket> markets = new Dictionary<string, CityMarket>();
+        private CityMarket market = new CityMarket();
 
         public GameEngine(
             AccountService accountService,
             PricingService pricingService,
             CityService cityService,
-            InventoryService inventoryService,
+            ProductService productService,
             EventService eventService,
             BestScoreService bestScoreService,
-            GameService gameService)
+            GameService gameService,
+            TravelService travelService)
         {
+            this.travelService = travelService;
             this.accountService = accountService;
             this.pricingService = pricingService;
             this.cityService = cityService;
-            this.inventoryService = inventoryService;
+            this.productService = productService;
             this.eventService = eventService;
             this.bestScoreService = bestScoreService;
             this.gameService = gameService;
         }
 
         public decimal Balance => accountService.GetBalance();
+        public decimal Progress => Math.Max(Balance, (decimal)player.BestScore);
         public double BestScore => player.BestScore;
         public string CurrentCity => player.CurrentCity;
-        public IReadOnlyList<Product> CityOffers => cityOffers;
-        public IReadOnlyList<Product> Inventory => player.Inventory;
+        public IReadOnlyList<InventoryProduct> Inventory => player.Inventory;
+        public IReadOnlyList<MarketProduct> CityOffers => market.Sells;
+        public IReadOnlyList<MarketProduct> CityWants => market.Wants;
+        public int OfferItemCount => 6;
+        public int WantItemCount => 6;
 
         public decimal GetBalance()
         {
@@ -65,11 +76,20 @@ namespace Trader.Engine
             player.GameName = Path.GetFileNameWithoutExtension(saveFilePath);
             player.CurrentCity = state.CurrentCity;
             player.BestScore = state.BestScore;
-            player.Inventory = state.Inventory ?? new List<Product>();
-            player.ToRemove = state.ToRemove ?? new List<Product>();
+            player.Inventory = state.Inventory ?? new List<InventoryProduct>();
+            player.ToRemove = state.ToRemove ?? new List<InventoryProduct>();
 
-            cityOffers = state.CityOffers ?? new List<Product>();
-            cityService.FillOffers(cityOffers);
+            markets = state.Markets ?? new Dictionary<string, CityMarket>();
+            EnsureUnlockedMarkets();
+            market = markets[player.CurrentCity];
+        }
+
+        private void EnsureUnlockedMarkets()
+        {
+            var cities = new List<string>(travelService.GetUnlockedCities(Progress));
+            if (!cities.Contains(player.CurrentCity))
+                cities.Add(player.CurrentCity);
+            cityService.EnsureMarkets(markets, cities, OfferItemCount, WantItemCount, Progress);
         }
 
         public void StartOver()
@@ -83,7 +103,7 @@ namespace Trader.Engine
             {
                 PlayerBalance = (double)Balance,
                 Inventory = player.Inventory,
-                CityOffers = cityOffers,
+                Markets = markets,
                 ToRemove = player.ToRemove,
                 CurrentCity = player.CurrentCity,
                 BestScore = player.BestScore
@@ -93,23 +113,91 @@ namespace Trader.Engine
 
         public bool IsGameOver()
         {
-            return Balance < GameOverBalanceThreshold && !inventoryService.HasProducts(player.Inventory);
+            return (Balance < GameOverBalanceThreshold && !productService.HasProducts(player.Inventory)) || IsStranded();
         }
 
-        public Product FindOffer(string productName)
+        private bool IsStranded()
         {
-            return cityService.FindOffer(cityOffers, productName);
+            if (accountService.CanAfford(travelService.GetCheapestTravelCost(player.CurrentCity, Progress)))
+                return false;
+
+            return !player.Inventory.Any(p =>
+                p.Quantity > 0 &&
+                p.Freshness != Freshness.Rotten &&
+                cityService.GetRemainingDemand(market, p.Name) > 0);
+        }
+
+        public MarketProduct FindOffer(string productName)
+        {
+            return cityService.FindSell(market, productName);
+        }
+
+        public MarketProduct FindWant(string productName)
+        {
+            return cityService.FindWant(market, productName);
+        }
+
+        public IReadOnlyList<CityInfo> GetCities()
+        {
+            return travelService.CityNames.Select(name => new CityInfo
+            {
+                Name = name,
+                IsCurrent = name == player.CurrentCity,
+                IsUnlocked = travelService.IsUnlocked(name, Progress),
+                UnlockBalance = travelService.GetUnlockBalance(name),
+                TravelCost = travelService.GetTravelCost(player.CurrentCity, name)
+            }).ToList();
+        }
+
+        public decimal? GetUnitSellRevenue(InventoryProduct product)
+        {
+            MarketProduct want = FindWant(product.Name);
+            if (want == null || cityService.GetRemainingDemand(market, product.Name) <= 0)
+                return null;
+
+            return pricingService.CalculateDiscountedSellPrice(want.Price, product.Freshness, 1);
         }
 
         public List<GameMessage> Travel(string city)
         {
             var messages = new List<GameMessage>();
 
-            player.CurrentCity = city;
-            cityOffers.Clear();
-            cityService.FillOffers(cityOffers);
+            if (!travelService.Exists(city))
+            {
+                messages.Add(new GameMessage($"Unknown destination {city}.", MessageType.Error));
+                return messages;
+            }
 
-            messages.AddRange(inventoryService.AgeProducts(player.Inventory, player.ToRemove));
+            if (city == player.CurrentCity)
+            {
+                messages.Add(new GameMessage($"You are already in {city}.", MessageType.Info));
+                return messages;
+            }
+
+            if (!travelService.IsUnlocked(city, Progress))
+            {
+                messages.Add(new GameMessage($"{city} is still locked. Grow your wealth to unlock it.", MessageType.Warning));
+                return messages;
+            }
+
+            decimal travelCost = travelService.GetTravelCost(player.CurrentCity, city);
+            if (!accountService.CanAfford(travelCost))
+            {
+                messages.Add(new GameMessage($"You need {travelCost:F2}\u20AC to travel to {city}.", MessageType.Warning));
+                return messages;
+            }
+            if (travelCost > 0)
+            {
+                accountService.Withdraw(travelCost);
+                messages.Add(new GameMessage($"Travel to {city} cost {travelCost:F2}\u20AC.", MessageType.Info));
+            }
+
+            player.CurrentCity = city;
+            EnsureUnlockedMarkets();
+            market = markets[city];
+            cityService.ReplenishExcept(markets, travelService.GetUnlockedCities(Progress), city, OfferItemCount, WantItemCount, Progress);
+
+            messages.AddRange(productService.AgeProducts(player.Inventory, player.ToRemove));
 
             List<CityEvent> events = eventService.RollCityEvents(Balance);
             if (events.Count > 0)
@@ -138,7 +226,7 @@ namespace Trader.Engine
 
         public decimal GetBuyCost(string productName, int quantity)
         {
-            Product offer = FindOffer(productName);
+            MarketProduct offer = FindOffer(productName);
             return offer == null ? 0m : pricingService.CalculateBuyCost(offer.Price, quantity);
         }
 
@@ -147,8 +235,8 @@ namespace Trader.Engine
             if (quantity <= 0)
                 return 0m;
 
-            Product invProduct = inventoryService.Find(player.Inventory, productName);
-            Product cityOffer = FindOffer(productName);
+            InventoryProduct invProduct = productService.Find(player.Inventory, productName);
+            MarketProduct cityOffer = FindWant(productName);
             if (invProduct == null || cityOffer == null)
                 return 0m;
 
@@ -159,12 +247,12 @@ namespace Trader.Engine
         {
             var evaluation = new QuantityEvaluation { Quantity = quantity };
 
-            Product cityOffer = FindOffer(productName);
-            Product invProduct = inventoryService.Find(player.Inventory, productName);
+            MarketProduct cityOffer = FindWant(productName);
+            InventoryProduct invProduct = productService.Find(player.Inventory, productName);
             if (cityOffer == null || invProduct == null)
                 return evaluation;
 
-            int maxSell = cityService.GetRemainingDemand(cityOffer);
+            int maxSell = cityService.GetRemainingDemand(market, productName);
 
             if (maxSell <= 0)
             {
@@ -200,7 +288,7 @@ namespace Trader.Engine
                 return result;
             }
 
-            Product selectedProduct = FindOffer(productName);
+            MarketProduct selectedProduct = FindOffer(productName);
             if (selectedProduct == null)
             {
                 result.Messages.Add(new GameMessage("Please select a product to buy.", MessageType.Error));
@@ -224,7 +312,7 @@ namespace Trader.Engine
                 return result;
             }
 
-            inventoryService.AddPurchased(player.Inventory, selectedProduct, quantity);
+            productService.AddPurchased(player.Inventory, selectedProduct, quantity);
             cityService.RegisterPurchase(selectedProduct, quantity);
             accountService.Withdraw(totalCost);
 
@@ -244,7 +332,7 @@ namespace Trader.Engine
                 return result;
             }
 
-            Product invProduct = inventoryService.FindForSale(player.Inventory, productName);
+            InventoryProduct invProduct = productService.FindForSale(player.Inventory, productName);
             if (invProduct == null)
             {
                 result.Messages.Add(new GameMessage("Please select a product to sell.", MessageType.Error));
@@ -261,14 +349,14 @@ namespace Trader.Engine
                 return result;
             }
 
-            Product cityOffer = FindOffer(productName);
+            MarketProduct cityOffer = FindWant(productName);
             if (cityOffer == null)
             {
-                result.Messages.Add(new GameMessage("No current city offer for this product.", MessageType.Error));
+                result.Messages.Add(new GameMessage("The city doesn't want this product.", MessageType.Error));
                 return result;
             }
 
-            int remainingToSell = cityService.GetRemainingDemand(cityOffer);
+            int remainingToSell = cityService.GetRemainingDemand(market, productName);
             if (remainingToSell <= 0)
             {
                 result.Messages.Add(new GameMessage($"The city doesn't want any more {invProduct.Name}.", MessageType.Warning));
@@ -291,7 +379,7 @@ namespace Trader.Engine
 
             if (invProduct.Quantity <= 0)
             {
-                inventoryService.Remove(player.Inventory, invProduct);
+                productService.Remove(player.Inventory, invProduct);
             }
 
             result.IsGameOver = IsGameOver();

@@ -1,0 +1,17 @@
+{
+  "FuelCostPerDistance": 0.01,
+  "MinTravelCost": 1,
+  "Cities": [
+    { "Name": "London",    "X": 0,     "Y": 0 },
+    { "Name": "Paris", "UnlockBalance": 500,     "X": 210,   "Y": -270 },
+    { "Name": "Amsterdam", "UnlockBalance": 500, "X": 360,   "Y": 190 },
+    { "Name": "Berlin", "UnlockBalance": 1500,    "X": 930,   "Y": 250 },
+    { "Name": "Milan", "UnlockBalance": 3000,     "X": 680,   "Y": -640 },
+    { "Name": "Rome", "UnlockBalance": 5000,      "X": 1000,  "Y": -1030 },
+    { "Name": "Riga", "UnlockBalance": 8000,      "X": 1580,  "Y": 420 },
+    { "Name": "NewYork", "UnlockBalance": 15000,   "X": -5500, "Y": -900 },
+    { "Name": "Tokyo", "UnlockBalance": 30000,     "X": 9100,  "Y": -1300 },
+    { "Name": "Sydney", "UnlockBalance": 60000,    "X": 16500, "Y": -4000 }
+  ]
+}
+

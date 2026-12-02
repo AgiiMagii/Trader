@@ -5,7 +5,9 @@ using System.Linq;
 using System.Windows.Input;
 using Trader.Business.Game;
 using Trader.Engine;
-using Trader.Lib;
+using Trader.Engine.Models;
+using Trader.UI.Messages;
+
 
 namespace Trader.UI.Models
 {
@@ -41,6 +43,8 @@ namespace Trader.UI.Models
             LoadGameCommand = new RelayCommand(_ => RequestSavedGames());
             BackToMainMenuCommand = new RelayCommand(_ => RequestMainMenu());
             StartOverCommand = new RelayCommand(_ => StartOver());
+            BuyOfferCommand = new RelayCommand(p => QuickTrade(p as OfferSlotViewModel, true));
+            SellItemCommand = new RelayCommand(p => QuickTrade(p as InventorySlotViewModel, false));
         }
 
         public event Action<GameMessage> MessageRaised;
@@ -50,6 +54,9 @@ namespace Trader.UI.Models
         public ObservableCollection<OfferSlotViewModel> Offers { get; } = new ObservableCollection<OfferSlotViewModel>();
         public ObservableCollection<InventorySlotViewModel> InventorySlots { get; } = new ObservableCollection<InventorySlotViewModel>();
 
+        public ObservableCollection<CityCardViewModel> Cities { get; } = new ObservableCollection<CityCardViewModel>();
+        public ICommand BuyOfferCommand { get; }
+        public ICommand SellItemCommand { get; }
         public ICommand TravelCommand { get; }
         public ICommand SelectProductCommand { get; }
         public ICommand ChangeQuantityCommand { get; }
@@ -129,9 +136,34 @@ namespace Trader.UI.Models
             CurrentCity = engine.CurrentCity;
             BestScore = engine.BestScore;
             RefreshOffers(true);
+            RefreshCities();
             RefreshInventory();
             RefreshBalance();
             RefreshPrices();
+        }
+
+        private void RefreshCities()
+        {
+            Cities.Clear();
+            foreach (var city in engine.GetCities())
+                Cities.Add(new CityCardViewModel(city));
+        }
+
+        private void QuickTrade(object card, bool buy)
+        {
+            string name = (card as OfferSlotViewModel)?.Name ?? (card as InventorySlotViewModel)?.Name;
+            if (string.IsNullOrEmpty(name))
+                return;
+
+            SelectedProductName = name;
+            if (Quantity <= 0)
+                Quantity = 1;
+            RefreshPrices();
+
+            if (buy)
+                Buy();
+            else
+                Sell();
         }
 
         private void RefreshOffers(bool enableAll)
@@ -144,7 +176,10 @@ namespace Trader.UI.Models
         private void RefreshInventory()
         {
             for (int i = 0; i < InventorySlots.Count; i++)
-                InventorySlots[i].SetProduct(i < engine.Inventory.Count ? engine.Inventory[i] : null);
+            {
+                var item = i < engine.Inventory.Count ? engine.Inventory[i] : null;
+                InventorySlots[i].SetProduct(item, item == null ? null : engine.GetUnitSellRevenue(item));
+            }
         }
 
         private void RefreshBalance()
@@ -173,6 +208,7 @@ namespace Trader.UI.Models
 
             CurrentCity = engine.CurrentCity;
             RefreshOffers(false);
+            RefreshCities();
             RefreshInventory();
             RefreshBalance();
 

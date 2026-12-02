@@ -1,0 +1,15 @@
+[
+  { "ProductType": "Strawberry",    "ProductPriceCategory": "Low" },
+  { "ProductType": "Cherry",        "ProductPriceCategory": "Medium" },
+  { "ProductType": "Lemon",         "ProductPriceCategory": "Medium" },
+  { "ProductType": "Orange",        "ProductPriceCategory": "Medium" },
+  { "ProductType": "Passionfruit", "UnlockBalance": 2000,  "ProductPriceCategory": "Medium" },
+  { "ProductType": "Pomegranate", "UnlockBalance": 1200,   "ProductPriceCategory": "Medium" },
+  { "ProductType": "Watermelon", "UnlockBalance": 800,    "ProductPriceCategory": "Medium" },
+  { "ProductType": "BreadPretzel",  "ProductPriceCategory": "Medium" },
+  { "ProductType": "CocaCola",      "ProductPriceCategory": "Medium" },
+  { "ProductType": "Fish", "UnlockBalance": 300,          "ProductPriceCategory": "Medium" },
+  { "ProductType": "Cheese", "UnlockBalance": 500,        "ProductPriceCategory": "Medium" },
+  { "ProductType": "MapleSyrup", "UnlockBalance": 4000,    "ProductPriceCategory": "High" }
+]
+

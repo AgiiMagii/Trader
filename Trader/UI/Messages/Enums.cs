@@ -1,4 +1,4 @@
-namespace Trader.Lib
+namespace Trader.UI.Messages
 {
     public enum MessageType
     {

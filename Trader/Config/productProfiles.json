@@ -1,0 +1,40 @@
+{
+  "Prices": {
+    "Low": {
+      "Ranges": [
+        { "Min": 5, "Max": 12, "Weight": 70 },
+        { "Min": 12, "Max": 20, "Weight": 25 },
+        { "Min": 20, "Max": 30, "Weight": 5 }
+      ]
+    },
+    "Medium": {
+      "Ranges": [
+        { "Min": 20, "Max": 40, "Weight": 60 },
+        { "Min": 40, "Max": 60, "Weight": 30 },
+        { "Min": 60, "Max": 80, "Weight": 10 }
+      ]
+    },
+    "High": {
+      "Ranges": [
+        { "Min": 60, "Max": 90, "Weight": 60 },
+        { "Min": 90, "Max": 120, "Weight": 30 },
+        { "Min": 120, "Max": 160, "Weight": 10 }
+      ]
+    }
+  },
+  "OfferQuantity": {
+    "Ranges": [
+      { "Min": 1, "Max": 9, "Weight": 1 }
+    ]
+  },
+  "DemandQuantity": {
+    "Ranges": [
+      { "Min": 1, "Max": 9, "Weight": 1 }
+    ]
+  },
+  "ExpiryTicks": {
+    "Ranges": [
+      { "Min": 1, "Max": 4, "Weight": 1 }
+    ]
+  }
+}

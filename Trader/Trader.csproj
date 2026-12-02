@@ -96,6 +96,9 @@
     </Compile>
     <Compile Include="Business\Accountant\AccountService.cs" />
     <Compile Include="Business\City\Enums.cs" />
+    <Compile Include="Business\City\Models\CityMarket.cs" />
+    <Compile Include="Business\Travel\Models\TravelConfig.cs" />
+    <Compile Include="Business\Travel\TravelService.cs" />
     <Compile Include="Business\City\Services\CityService.cs" />
     <Compile Include="Business\Events\Services\EventService.cs" />
     <Compile Include="Business\Game\Models\GameState.cs" />
@@ -103,15 +106,25 @@
     <Compile Include="Business\Game\Services\GameService.cs" />
     <Compile Include="Business\Player\Models\Player.cs" />
     <Compile Include="Business\Pricing\PricingService.cs" />
-    <Compile Include="Business\Product\Enums.cs" />
-    <Compile Include="Business\Product\Models\Product.cs" />
-    <Compile Include="Business\Product\Services\InventoryService.cs" />
+    <Compile Include="Business\Products\Enums.cs" />
+    <Compile Include="Business\Products\Models\InventoryProduct.cs" />
+    <Compile Include="Business\Products\Models\MarketProduct.cs" />
+    <Compile Include="Business\Products\Models\Product.cs" />
+    <Compile Include="Business\Products\Models\ProductConfig.cs" />
+    <Compile Include="Business\Products\Models\ProductRandomProfiles.cs" />
+    <Compile Include="Business\Products\ProductFactory.cs" />
+    <Compile Include="Business\Products\ProductService.cs" />
+    <Compile Include="Business\Randomization\RandomProfile.cs" />
+    <Compile Include="Business\Randomization\RandomService.cs" />
     <Compile Include="Business\Statistics\Services\BestScoreService.cs" />
     <Compile Include="Engine\GameEngine.cs" />
+    <Compile Include="Engine\Models\CityInfo.cs" />
     <Compile Include="Engine\Models\TradeResult.cs" />
+    <Compile Include="Infrastructure\ConfigLoader.cs" />
     <Compile Include="UI\Messages\Enums.cs" />
     <Compile Include="UI\Messages\GameMessage.cs" />
     <Compile Include="UI\Converters\FreshnessToBrushConverter.cs" />
+    <Compile Include="UI\Models\CityCardViewModel.cs" />
     <Compile Include="UI\Models\GameViewModel.cs" />
     <Compile Include="UI\Models\InventorySlotViewModel.cs" />
     <Compile Include="UI\Models\ObservableObject.cs" />
@@ -165,6 +178,15 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <Content Include="Config\productProfiles.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Config\cities.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Config\products.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>

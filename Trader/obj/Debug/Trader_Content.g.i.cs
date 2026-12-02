@@ -8,6 +8,8 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("assets/images/sydney.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("config/productprofiles.json")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("config/cities.json")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("config/products.json")]
 
 

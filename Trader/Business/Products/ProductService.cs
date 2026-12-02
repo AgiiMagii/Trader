@@ -1,20 +1,32 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Trader.Lib;
+using Trader.Business.Products.Models;
+using Trader.UI.Messages;
 
 namespace Trader.Business.Products
 {
-    public class InventoryService
+    public class ProductService
     {
         private readonly Random random = new Random();
+        private readonly ProductFactory productFactory;
 
-        public Product Find(List<Product> inventory, string productName)
+        public ProductService(ProductFactory productFactory)
+        {
+            this.productFactory = productFactory;
+        }
+
+        public InventoryProduct Find(List<InventoryProduct> inventory, string productName)
         {
             return inventory.FirstOrDefault(p => p.Name == productName);
         }
 
-        public Product FindForSale(List<Product> inventory, string productName)
+        public MarketProduct FindOffer(List<MarketProduct> offers, string productName)
+        {
+            return offers.FirstOrDefault(p => p.Name == productName);
+        }
+
+        public InventoryProduct FindForSale(List<InventoryProduct> inventory, string productName)
         {
             return inventory
                 .Where(p => p.Name == productName)
@@ -23,41 +35,43 @@ namespace Trader.Business.Products
                 .FirstOrDefault();
         }
 
-        public bool HasProducts(List<Product> inventory)
+        public bool HasProducts(List<InventoryProduct> inventory)
         {
             return inventory.Count > 0 && inventory.Any(item => item.Quantity > 0);
         }
 
-        public void AddPurchased(List<Product> inventory, Product offer, int quantity)
+        public void AddPurchased(List<InventoryProduct> inventory, MarketProduct offer, int quantity)
         {
-            Product existing = inventory.FirstOrDefault(p =>
+            InventoryProduct existing = inventory.FirstOrDefault(p =>
                 p.Name == offer.Name &&
-                p.Freshness == offer.Freshness &&
-                p.TicksToExpire == offer.TicksToExpire);
+                p.Freshness == productFactory.GetFreshness() &&
+                p.TicksToExpire == productFactory.GetTicksToExpire());
 
             if (existing != null)
             {
+                existing.PurchasePrice = (existing.PurchasePrice * existing.Quantity + offer.Price * quantity) / (existing.Quantity + quantity);
                 existing.Quantity += quantity;
             }
             else
             {
-                inventory.Add(new Product(false)
+                inventory.Add(new InventoryProduct()
                 {
                     Name = offer.Name,
                     Quantity = quantity,
-                    Freshness = offer.Freshness,
-                    TicksToExpire = offer.TicksToExpire,
+                    PurchasePrice = offer.Price,
+                    Freshness = productFactory.GetFreshness(),
+                    TicksToExpire = productFactory.GetTicksToExpire(),
                     Type = offer.Type,
                 });
             }
         }
 
-        public void Remove(List<Product> inventory, Product product)
+        public void Remove(List<InventoryProduct> inventory, InventoryProduct product)
         {
             inventory.Remove(product);
         }
 
-        public List<GameMessage> AgeProducts(List<Product> inventory, List<Product> toRemove)
+        public List<GameMessage> AgeProducts(List<InventoryProduct> inventory, List<InventoryProduct> toRemove)
         {
             toRemove.Clear();
             var messages = new List<GameMessage>();
@@ -94,6 +108,11 @@ namespace Trader.Business.Products
                 inventory.Remove(item);
 
             return messages;
+        }
+
+        public List<MarketProduct> PrepareMarketOffer(int itemQuantity)
+        {
+            return productFactory.CreateMarketProducts(itemQuantity);
         }
     }
 }

@@ -36,7 +36,15 @@ namespace Trader
             services.AddSingleton<AccountService>();
             services.AddSingleton<PricingService>();
             services.AddSingleton<CityService>();
-            services.AddSingleton<InventoryService>();
+            var configLoader = new Trader.Infrastructure.ConfigLoader();
+            services.AddSingleton(new Trader.Business.Randomization.RandomService());
+            services.AddSingleton<IReadOnlyList<Trader.Business.Products.Models.ProductConfig>>(
+                configLoader.Load<List<Trader.Business.Products.Models.ProductConfig>>("products.json"));
+            services.AddSingleton(configLoader.Load<Trader.Business.Products.Models.ProductRandomProfiles>("productProfiles.json"));
+            services.AddSingleton(configLoader.Load<Trader.Business.Travel.Models.TravelConfig>("cities.json"));
+            services.AddSingleton<Trader.Business.Travel.TravelService>();
+            services.AddSingleton<ProductFactory>();
+            services.AddSingleton<ProductService>();
             services.AddSingleton<EventService>();
             services.AddSingleton<BestScoreService>();
             services.AddSingleton<GameService>();

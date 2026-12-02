@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using Trader.Business.Products;
-using Trader.Lib;
+using Trader.UI.Messages;
 
 namespace Trader.Engine.Models
 {

@@ -59,99 +59,29 @@
             <!-- Cities panel -->
             <Border Background="#80D3D3D3" Style="{StaticResource BorderStyle1}">
                 <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" Margin="5">
-                    <UniformGrid x:Name="CitiesPanel" Background="#00000000" Columns="2" Height="Auto">
-
-                        <!-- London -->
-                        <Button Name="London" Style="{StaticResource GlassButtonStyle}" Command="{Binding TravelCommand}" CommandParameter="London" Margin="4" Width="140" Height="140">
-                            <Grid>
-                                <Image Source="/UI/Assets/Images/London.png" Style="{StaticResource CityImageStyle}"/>
-                                <TextBlock Text="London" Foreground="White" FontWeight="Bold" FontSize="15"
-                           HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
-                            </Grid>
-                        </Button>
-
-                        <!-- Riga -->
-                        <Button Name="Riga" Style="{StaticResource GlassButtonStyle}" Command="{Binding TravelCommand}" CommandParameter="Riga" Margin="4" Width="140" Height="140">
-                            <Grid>
-                                <Image Source="/UI/Assets/Images/Riga.png" Style="{StaticResource CityImageStyle}"/>
-                                <TextBlock Text="Rīga" Foreground="White" FontWeight="Bold" FontSize="15"
-                           HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
-                            </Grid>
-                        </Button>
-
-                        <!-- Amsterdam -->
-                        <Button Name="Amsterdam" Style="{StaticResource GlassButtonStyle}" Command="{Binding TravelCommand}" CommandParameter="Amsterdam" Margin="4" Width="140" Height="140">
-                            <Grid>
-                                <Image Source="/UI/Assets/Images/Amsterdam.png" Style="{StaticResource CityImageStyle}"/>
-                                <TextBlock Text="Amsterdam" Foreground="White" FontWeight="Bold" FontSize="15"
-                           HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
-                            </Grid>
-                        </Button>
-
-                        <!-- Berlin -->
-                        <Button Name="Berlin" Style="{StaticResource GlassButtonStyle}" Command="{Binding TravelCommand}" CommandParameter="Berlin" Margin="4" Width="140" Height="140">
-                            <Grid>
-                                <Image Source="/UI/Assets/Images/Berlin.png" Style="{StaticResource CityImageStyle}"/>
-                                <TextBlock Text="Berlin" Foreground="White" FontWeight="Bold" FontSize="15"
-                           HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
-                            </Grid>
-                        </Button>
-
-                        <!-- Milan -->
-                        <Button Name="Milan" Style="{StaticResource GlassButtonStyle}" Command="{Binding TravelCommand}" CommandParameter="Milan" Margin="4" Width="140" Height="140">
-                            <Grid>
-                                <Image Source="/UI/Assets/Images/Milan.png" Style="{StaticResource CityImageStyle}"/>
-                                <TextBlock Text="Milan" Foreground="White" FontWeight="Bold" FontSize="15"
-                           HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
-                            </Grid>
-                        </Button>
-
-                        <!-- Paris -->
-                        <Button Name="Paris" Style="{StaticResource GlassButtonStyle}" Command="{Binding TravelCommand}" CommandParameter="Paris" Margin="4" Width="140" Height="140">
-                            <Grid>
-                                <Image Source="/UI/Assets/Images/Paris.png" Style="{StaticResource CityImageStyle}"/>
-                                <TextBlock Text="Paris" Foreground="White" FontWeight="Bold" FontSize="15"
-                           HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
-                            </Grid>
-                        </Button>
-
-                        <!-- Tokyo -->
-                        <Button Name="Tokyo" Style="{StaticResource GlassButtonStyle}" Command="{Binding TravelCommand}" CommandParameter="Tokyo" Margin="4" Width="140" Height="140">
-                            <Grid>
-                                <Image Source="/UI/Assets/Images/Tokyo.png" Style="{StaticResource CityImageStyle}"/>
-                                <TextBlock Text="Tokyo" Foreground="White" FontWeight="Bold" FontSize="15"
-                           HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
-                            </Grid>
-                        </Button>
-
-                        <!-- Rome -->
-                        <Button Name="Rome" Style="{StaticResource GlassButtonStyle}" Command="{Binding TravelCommand}" CommandParameter="Rome" Margin="4" Width="140" Height="140">
-                            <Grid>
-                                <Image Source="/UI/Assets/Images/Rome.png" Style="{StaticResource CityImageStyle}"/>
-                                <TextBlock Text="Rome" Foreground="White" FontWeight="Bold" FontSize="15"
-                           HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
-                            </Grid>
-                        </Button>
-
-                        <!-- Sydney -->
-                        <Button Name="Sydney" Style="{StaticResource GlassButtonStyle}" Command="{Binding TravelCommand}" CommandParameter="Sydney" Margin="4" Width="140" Height="140">
-                            <Grid>
-                                <Image Source="/UI/Assets/Images/Sydney.png" Style="{StaticResource CityImageStyle}"/>
-                                <TextBlock Text="Sydney" Foreground="White" FontWeight="Bold" FontSize="15"
-                           HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
-                            </Grid>
-                        </Button>
-
-                        <!-- New York -->
-                        <Button Name="NewYork" Style="{StaticResource GlassButtonStyle}" Command="{Binding TravelCommand}" CommandParameter="NewYork" Margin="4" Width="140" Height="140">
-                            <Grid>
-                                <Image Source="/UI/Assets/Images/NewYork.png" Style="{StaticResource CityImageStyle}"/>
-                                <TextBlock Text="New York" Foreground="White" FontWeight="Bold" FontSize="15"
-                           HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
-                            </Grid>
-                        </Button>
-
-                    </UniformGrid>
+                    <ItemsControl x:Name="CitiesPanel" ItemsSource="{Binding Cities}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="2"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Style="{StaticResource GlassButtonStyle}" Margin="4" Width="140" Height="140"
+                                        IsEnabled="{Binding CanTravel}"
+                                        Command="{Binding DataContext.TravelCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding Name}">
+                                    <Grid>
+                                        <Image Source="{Binding ImagePath}" Opacity="{Binding ImageOpacity}" Style="{StaticResource CityImageStyle}"/>
+                                        <StackPanel VerticalAlignment="Bottom">
+                                            <TextBlock Text="{Binding DisplayName}" Foreground="White" FontWeight="Bold" FontSize="15" HorizontalAlignment="Center"/>
+                                            <TextBlock Text="{Binding InfoText}" Foreground="White" FontSize="12" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
                 </ScrollViewer>
 
 
@@ -191,7 +121,8 @@
                             </ItemsControl.ItemsPanel>
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <Button Margin="5" Style="{StaticResource GlassButtonStyle}" FontSize="20"
+                                    <StackPanel Margin="5">
+                                    <Button Style="{StaticResource GlassButtonStyle}" FontSize="20"
                                             IsEnabled="{Binding IsEnabled}"
                                             Command="{Binding DataContext.SelectProductCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                             CommandParameter="{Binding}">
@@ -201,6 +132,11 @@
                                             <TextBlock Text="{Binding PriceText}" HorizontalAlignment="Center" Foreground="White"/>
                                         </StackPanel>
                                     </Button>
+                                    <Button Content="Buy" Margin="0,3,0,0" Style="{StaticResource GlassSmallButton}"
+                                            IsEnabled="{Binding IsEnabled}"
+                                            Command="{Binding DataContext.BuyOfferCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}"/>
+                                    </StackPanel>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
@@ -326,7 +262,39 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
 
-                <ItemsControl Grid.Column="0" x:Name="productsInventory" ItemsSource="{Binding InventorySlots}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ItemsControl.ItemsPanel><ItemsControl.ItemTemplate><DataTemplate><StackPanel Orientation="Vertical" Margin="10" Background="{Binding ProductFreshness, Converter={StaticResource FreshnessToBrush}}"><Image Source="{Binding ImagePath}" Stretch="Uniform" MaxWidth="60" MaxHeight="60"/><TextBlock HorizontalAlignment="Center" Text="{Binding Text}"/></StackPanel></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+                <ItemsControl ItemsSource="{Binding InventorySlots}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="4" MinWidth="90">
+                                <TextBlock HorizontalAlignment="Center" Text="{Binding Text}"/>
+                                <TextBlock HorizontalAlignment="Center" FontSize="11" Text="{Binding ProfitText}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="Black"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsProfit}" Value="True">
+                                                    <Setter Property="Foreground" Value="DarkGreen"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding IsLoss}" Value="True">
+                                                    <Setter Property="Foreground" Value="DarkRed"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <Button Content="Sell" Style="{StaticResource GlassSmallButton}"
+                                        Visibility="{Binding HasProduct, Converter={StaticResource BoolToVis}}"
+                                        Command="{Binding DataContext.SellItemCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
 
                 <TextBlock Grid.Column="1" x:Name="BalanceBlock" FontWeight="Bold" FontSize="20" Text="{Binding Balance}"
            VerticalAlignment="Top" HorizontalAlignment="Right" Margin="10,0"/>

@@ -37,4 +37,11 @@ namespace Trader.Business.Products
         [Description("/UI/Assets/Images/Strawberry.png")]
         Strawberry
     }
+
+    public enum ProductPriceCategory
+    {
+        Low,
+        Medium,
+        High
+    }
 }
