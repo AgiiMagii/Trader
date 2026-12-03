@@ -61,6 +61,7 @@ namespace Trader.Engine
         public IReadOnlyList<MarketProduct> CityOffers => market.Sells;
         public IReadOnlyList<MarketProduct> CityWants => market.Wants;
         public int OfferItemCount => 6;
+        public int InventoryCapacity => 5;
         public int WantItemCount => 6;
 
         public decimal GetBalance()
@@ -306,6 +307,11 @@ namespace Trader.Engine
             }
 
             decimal totalCost = pricingService.CalculateBuyCost(selectedProduct.Price, quantity);
+            if (!productService.CanAdd(player.Inventory, selectedProduct.Name, InventoryCapacity))
+            {
+                result.Messages.Add(new GameMessage("You have no room for new products.", MessageType.Warning));
+                return result;
+            }
             if (!accountService.CanAfford(totalCost))
             {
                 result.Messages.Add(new GameMessage("Not enough money to complete the purchase.", MessageType.Warning));

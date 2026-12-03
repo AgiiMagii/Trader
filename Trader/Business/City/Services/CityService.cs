@@ -48,7 +48,8 @@ namespace Trader.Business.Cities
             }
         }
 
-        public MarketProduct FindSell(CityMarket market, string productName)        {
+        public MarketProduct FindSell(CityMarket market, string productName)        
+        {
             return market.Sells.FirstOrDefault(o => o.Name == productName);
         }
 

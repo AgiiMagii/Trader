@@ -14,7 +14,22 @@ namespace Trader.UI.Models
         public bool IsEnabled { get; }
         public string Name => Product.Name;
         public string ImagePath => Product.ImagePath;
-        public string QuantityText => $"x{Product.Quantity}";
+        private int selectedQuantity;
+        private bool isSelected;
+
+        public int SelectedQuantity
+        {
+            get => selectedQuantity;
+            set => SetProperty(ref selectedQuantity, value);
+        }
+
+        public bool IsSelected
+        {
+            get => isSelected;
+            set => SetProperty(ref isSelected, value);
+        }
+
+        public string QuantityText => $"{Product.Quantity} pcs";
         public string PriceText => $"{Product.Price:F2}\u20AC";
 
         public void Refresh()

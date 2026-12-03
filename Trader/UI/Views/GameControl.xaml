@@ -16,7 +16,7 @@
             <!-- Menu -->
             <RowDefinition Height="*"/>
             <!-- Main content -->
-            <RowDefinition Height="120"/>
+            <RowDefinition Height="0"/>
             <!-- Bottom inventory panel -->
         </Grid.RowDefinitions>
         <Grid Grid.Row="1">
@@ -121,22 +121,129 @@
                             </ItemsControl.ItemsPanel>
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <StackPanel Margin="5">
-                                    <Button Style="{StaticResource GlassButtonStyle}" FontSize="20"
-                                            IsEnabled="{Binding IsEnabled}"
-                                            Command="{Binding DataContext.SelectProductCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                            CommandParameter="{Binding}">
+
+                                    <Border Width="220"
+                Padding="0"
+                Margin="5"
+                CornerRadius="18"
+                Background="White"
+                BorderBrush="#DDDDDD"
+                BorderThickness="1"
+                SnapsToDevicePixels="True"
+                RenderTransformOrigin="0.5,0.5">
+                                        <Border.Style>
+                                            <Style TargetType="Border" BasedOn="{StaticResource BorderStyle1}">
+                                                <Setter Property="RenderTransform">
+                                                    <Setter.Value>
+                                                        <ScaleTransform ScaleX="1" ScaleY="1"/>
+                                                    </Setter.Value>
+                                                </Setter>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                        <Setter Property="Panel.ZIndex" Value="10"/>
+                                                        <Setter Property="RenderTransform">
+                                                            <Setter.Value>
+                                                                <ScaleTransform ScaleX="1.05" ScaleY="1.05"/>
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <Border.InputBindings>
+                                            <MouseBinding Gesture="LeftClick" Command="{Binding DataContext.SelectProductCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"/>
+                                        </Border.InputBindings>
+
                                         <StackPanel>
-                                            <TextBlock Text="{Binding QuantityText}"/>
-                                            <Image Source="{Binding ImagePath}" Stretch="Uniform" MaxWidth="80" MaxHeight="80"/>
-                                            <TextBlock Text="{Binding PriceText}" HorizontalAlignment="Center" Foreground="White"/>
+
+                                            <!-- IMAGE AREA -->
+                                            <Border Height="120" CornerRadius="17,17,0,0">
+                                                <Border.Background>
+                                                        <RadialGradientBrush
+                                Center="0.5,0.45"
+                                GradientOrigin="0.5,0.45"
+                                RadiusX="0.8"
+                                RadiusY="0.8">
+
+                                                            <GradientStop Color="White" Offset="0"/>
+                                                            <GradientStop Color="#F4F3F1" Offset="0.5"/>
+                                                            <GradientStop Color="#E5E5E5" Offset="1"/>
+
+                                                        </RadialGradientBrush>
+                                                    </Border.Background>
+                                                    <Grid>
+
+                                                        <Image Source="{Binding ImagePath}"
+                               Style="{StaticResource ProductImageStyle}"
+                               MaxWidth="110"
+                               MaxHeight="110"/>
+                                                </Grid>
+                                            </Border>
+
+                                            <!-- PRODUCT DETAILS -->
+                                            <StackPanel Background="White"
+                            Margin="15,6,15,8">
+
+                                                <!-- NAME -->
+                                                <TextBlock Text="{Binding Name}"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               Foreground="#202522"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,5"/>
+
+                                                <!-- PRICE -->
+                                                <TextBlock Text="{Binding PriceText}"
+                               FontSize="14"
+                               Foreground="#777777"
+                               Margin="0,0,0,2"/>
+
+                                                <TextBlock Text="{Binding QuantityText}"
+                                                           FontSize="14"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="#202522"
+                                                           Margin="0,0,0,10"/>
+
+                                                <!-- QUANTITY -->
+                                                <Grid Margin="0,0,0,15">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <StackPanel Grid.Column="1"
+                                    Orientation="Horizontal"
+                                    VerticalAlignment="Center">
+
+                                                        <Button Content="&#8722;" Style="{StaticResource GlassSmallButton}" FontSize="20" Width="36" Height="36" Margin="3" Command="{Binding DataContext.DecreaseOfferCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"/>
+                                                        <Label Content="{Binding SelectedQuantity}" FontSize="20" FontWeight="Bold" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Width="40" Height="36" Background="White" BorderBrush="Gray" BorderThickness="1" Margin="3"/>
+
+                                                        
+
+                                                        <Button Content="+" Style="{StaticResource GlassSmallButton}" FontSize="20" Width="36" Height="36" Margin="3" Command="{Binding DataContext.IncreaseOfferCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"/>
+                                                    </StackPanel>
+                                                </Grid>
+
+                                                <!-- BUY -->
+                                                <Button Content="Buy"
+                            Height="42"
+                            HorizontalAlignment="Stretch"
+                            Style="{StaticResource GlassSmallButton}"
+                            Background="#C9EBC9"
+                            Foreground="#24452D"
+                            BorderBrush="#C9EBC9"
+                            FontSize="16"
+                            FontWeight="SemiBold"
+                            IsEnabled="{Binding IsEnabled}"
+                            Command="{Binding DataContext.BuyOfferCommand,
+                                RelativeSource={RelativeSource AncestorType=UserControl}}"
+                            CommandParameter="{Binding}"/>
+
+                                            </StackPanel>
+
                                         </StackPanel>
-                                    </Button>
-                                    <Button Content="Buy" Margin="0,3,0,0" Style="{StaticResource GlassSmallButton}"
-                                            IsEnabled="{Binding IsEnabled}"
-                                            Command="{Binding DataContext.BuyOfferCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                            CommandParameter="{Binding}"/>
-                                    </StackPanel>
+                                    </Border>
+
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
@@ -144,164 +251,75 @@
                 </Grid>
             </Grid>
 
-            <!-- TradingGrid -->
-
+            <!-- Inventory panel -->
             <Border Grid.Column="2" Background="#80D3D3D3" Margin="5" Style="{StaticResource BorderStyle1}">
-
-                <Grid x:Name="TradingGrid" Margin="10">
+                <Grid Margin="8">
                     <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
-                        <!-- Product name -->
-                        <RowDefinition Height="100"/>
-                        <!-- Quantity controls -->
-                        <RowDefinition Height="100"/>
-                        <!-- Messages -->
-                        <RowDefinition Height="100"/>
-                        <!-- Prices -->
-                        <RowDefinition Height="100"/>
-                        <!-- Buy Sell Buttons -->
                     </Grid.RowDefinitions>
-
-                    <!-- Product name -->
-                    <Label Grid.Row="1" x:Name="lblProductName" Content="{Binding SelectedProductName}" FontSize="30" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,10,0,10"/>
-
-                    <!-- Quantity controls -->
-                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,15">
-                        <Button Content="−" Style="{StaticResource GlassSmallButton}" FontSize="22" Width="40" Height="40" Margin="5" Command="{Binding ChangeQuantityCommand}" CommandParameter="-1"/>
-
-                        <Label x:Name="lblQuantity" Content="{Binding Quantity}" FontSize="22" FontWeight="Bold"
-                   HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Width="80" Height="40" Background="White" BorderBrush="Gray"
-                   BorderThickness="1" Margin="5"/>
-
-                        <Button Content="+" Style="{StaticResource GlassSmallButton}" FontSize="22" Width="40" Height="40" Margin="5" Command="{Binding ChangeQuantityCommand}" CommandParameter="1"/>
+                    <StackPanel Grid.Row="0" HorizontalAlignment="Right">
+                        <TextBlock FontWeight="Bold" FontSize="22" HorizontalAlignment="Right" Text="{Binding Balance, StringFormat={}{0:F2}&#8364;}"/>
+                        <TextBlock FontSize="14" HorizontalAlignment="Right" Text="{Binding BestScore, StringFormat=Best: {0:F2}&#8364;}"/>
                     </StackPanel>
-
-                    <!-- Messages -->
-                    <Grid Grid.Row="0" Width="200" Height="Auto">
-                        <WrapPanel  x:Name="MessagePanel" HorizontalAlignment="Center">
-                            <TextBlock x:Name="txtMessage" Style="{StaticResource MessageTextStyle}" Text="{Binding InfoMessage}"/>
-                            <TextBlock x:Name="txtMessage1" Style="{StaticResource MessageTextStyle}" Text=""/>
-                            <TextBlock x:Name="txtMessage2" Style="{StaticResource MessageTextStyle}" Text=""/>
-
-                        </WrapPanel>
-                    </Grid>
-
-
-                    <!-- Prices -->
-                    <Grid Grid.Row="3" Margin="0,0,0,10">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="1*"/>
-                            <ColumnDefinition Width="1*"/>
-                        </Grid.ColumnDefinitions>
-
-                        <StackPanel Grid.Column="0" HorizontalAlignment="Center">
-                            <Label Content="Buy price:"
-                       FontWeight="SemiBold"
-                       FontSize="14"
-                       Foreground="DarkSlateGray"
-                       HorizontalAlignment="Center"/>
-                            <Label x:Name="lblBuyPrice"
-                       Content="{Binding BuyPrice}" ContentStringFormat="{}{0:F2}&#8364;"
-                       FontSize="25"
-                       FontWeight="Bold"
-                       Foreground="Black"
-                       HorizontalAlignment="Center"/>
-                        </StackPanel>
-
-                        <StackPanel Grid.Column="1" HorizontalAlignment="Center">
-                            <Label Content="Sell price:"
-                       FontWeight="SemiBold"
-                       FontSize="14"
-                       Foreground="DarkSlateGray"
-                       HorizontalAlignment="Center"/>
-                            <Label x:Name="lblSellPrice"
-                       Content="{Binding SellPrice}" ContentStringFormat="{}{0:F2}&#8364;"
-                       FontSize="25"
-                       FontWeight="Bold"
-                       Foreground="Black"
-                       HorizontalAlignment="Center"/>
-                        </StackPanel>
-                    </Grid>
-
-                    <!-- Buttons -->
-                    <Grid Grid.Row="4" Margin="10">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="1*"/>
-                            <ColumnDefinition Width="1*"/>
-                        </Grid.ColumnDefinitions>
-
-                        <Button x:Name="btnBuy"
-            Grid.Column="0"
-            Content="Buy"
-            Style="{StaticResource GlassButtonStyle}"
-                                FontSize="24"
-            Margin="10"
-            Height="60"
-            Foreground="DarkSlateGray"
-            Command="{Binding BuyCommand}" VerticalAlignment="Bottom"/>
-
-                        <Button x:Name="btnSell"
-            Grid.Column="1"
-            Content="Sell"
-            Style="{StaticResource GlassButtonStyle}"
-                                FontSize="24"
-            Margin="10"
-            Height="60"
-            Foreground="DarkSlateGray"
-            Command="{Binding SellCommand}" VerticalAlignment="Bottom"/>
-                    </Grid>
+                    <WrapPanel Grid.Row="1" x:Name="MessagePanel" Margin="0,6">
+                        <TextBlock Style="{StaticResource MessageTextStyle}" TextWrapping="Wrap" Text="{Binding InfoMessage}"/>
+                    </WrapPanel>
+                    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                        <ItemsControl ItemsSource="{Binding InventorySlots}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Columns="2"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Margin="4" Padding="6" CornerRadius="12" MinHeight="150" Background="#CCFFFFFF"
+                                            Visibility="{Binding HasProduct, Converter={StaticResource BoolToVis}}">
+                                        <StackPanel>
+                                            <Image Source="{Binding ImagePath}" MaxHeight="80" Stretch="Uniform"/>
+                                            <TextBlock HorizontalAlignment="Center" FontWeight="SemiBold" TextWrapping="Wrap" TextAlignment="Center" Text="{Binding Text}"/>
+                                            <TextBlock Visibility="{Binding CanSell, Converter={StaticResource BoolToVis}}" HorizontalAlignment="Center" FontSize="11" Text="{Binding ProfitText}">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Foreground" Value="Black"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsProfit}" Value="True">
+                                                                <Setter Property="Foreground" Value="DarkGreen"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding IsLoss}" Value="True">
+                                                                <Setter Property="Foreground" Value="DarkRed"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
+                                                        Visibility="{Binding CanSell, Converter={StaticResource BoolToVis}}">
+                                                <Button Content="&#8722;" Style="{StaticResource GlassSmallButton}" Width="28" Height="28" Margin="2"
+                                                        Command="{Binding DataContext.DecreaseItemCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding}"/>
+                                                <TextBlock Text="{Binding SelectedQuantity}" Width="28" TextAlignment="Center" VerticalAlignment="Center" FontWeight="Bold"/>
+                                                <Button Content="+" Style="{StaticResource GlassSmallButton}" Width="28" Height="28" Margin="2"
+                                                        Command="{Binding DataContext.IncreaseItemCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding}"/>
+                                            </StackPanel>
+                                            <Button Content="Sell" Style="{StaticResource GlassSmallButton}" Margin="0,3,0,0"
+                                                    Visibility="{Binding CanSell, Converter={StaticResource BoolToVis}}"
+                                                    Command="{Binding DataContext.SellItemCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    CommandParameter="{Binding}"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
                 </Grid>
             </Border>
+
         </Grid>
 
-        <!-- Bottom bar -->
-        <Border Grid.Row="2" Margin="5" BorderBrush="Gray" BorderThickness="1" CornerRadius="5" Padding="5">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-
-                <ItemsControl ItemsSource="{Binding InventorySlots}">
-                    <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate>
-                            <StackPanel Orientation="Horizontal"/>
-                        </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <StackPanel Margin="4" MinWidth="90">
-                                <TextBlock HorizontalAlignment="Center" Text="{Binding Text}"/>
-                                <TextBlock HorizontalAlignment="Center" FontSize="11" Text="{Binding ProfitText}">
-                                    <TextBlock.Style>
-                                        <Style TargetType="TextBlock">
-                                            <Setter Property="Foreground" Value="Black"/>
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding IsProfit}" Value="True">
-                                                    <Setter Property="Foreground" Value="DarkGreen"/>
-                                                </DataTrigger>
-                                                <DataTrigger Binding="{Binding IsLoss}" Value="True">
-                                                    <Setter Property="Foreground" Value="DarkRed"/>
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </TextBlock.Style>
-                                </TextBlock>
-                                <Button Content="Sell" Style="{StaticResource GlassSmallButton}"
-                                        Visibility="{Binding HasProduct, Converter={StaticResource BoolToVis}}"
-                                        Command="{Binding DataContext.SellItemCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                        CommandParameter="{Binding}"/>
-                            </StackPanel>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-
-                <TextBlock Grid.Column="1" x:Name="BalanceBlock" FontWeight="Bold" FontSize="20" Text="{Binding Balance}"
-           VerticalAlignment="Top" HorizontalAlignment="Right" Margin="10,0"/>
-                <TextBlock Grid.Column="1" x:Name="BestScoreBlock" FontSize="15" Text="{Binding BestScore}"
-                           VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="10,0"/>
-            </Grid>
-        </Border>
         <Grid x:Name="GameOverOverlay"
               Background="#AA000000" Visibility="{Binding IsGameOver, Converter={StaticResource BoolToVis}}" Grid.Row="0"
       Grid.RowSpan="3">

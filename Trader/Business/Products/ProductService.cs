@@ -29,7 +29,7 @@ namespace Trader.Business.Products
         public InventoryProduct FindForSale(List<InventoryProduct> inventory, string productName)
         {
             return inventory
-                .Where(p => p.Name == productName)
+                .Where(p => p.Name == productName && !p.BoughtThisVisit)
                 .OrderBy(p => p.Freshness)
                 .ThenBy(p => p.TicksToExpire)
                 .FirstOrDefault();
@@ -40,12 +40,15 @@ namespace Trader.Business.Products
             return inventory.Count > 0 && inventory.Any(item => item.Quantity > 0);
         }
 
+        public bool CanAdd(List<InventoryProduct> inventory, string productName, int capacity)
+        {
+            return inventory.Count < capacity || inventory.Any(p => p.Name == productName && p.BoughtThisVisit);
+        }
+
         public void AddPurchased(List<InventoryProduct> inventory, MarketProduct offer, int quantity)
         {
             InventoryProduct existing = inventory.FirstOrDefault(p =>
-                p.Name == offer.Name &&
-                p.Freshness == productFactory.GetFreshness() &&
-                p.TicksToExpire == productFactory.GetTicksToExpire());
+                p.Name == offer.Name && p.BoughtThisVisit);
 
             if (existing != null)
             {
@@ -59,6 +62,7 @@ namespace Trader.Business.Products
                     Name = offer.Name,
                     Quantity = quantity,
                     PurchasePrice = offer.Price,
+                    BoughtThisVisit = true,
                     Freshness = productFactory.GetFreshness(),
                     TicksToExpire = productFactory.GetTicksToExpire(),
                     Type = offer.Type,
@@ -74,6 +78,8 @@ namespace Trader.Business.Products
         public List<GameMessage> AgeProducts(List<InventoryProduct> inventory, List<InventoryProduct> toRemove)
         {
             toRemove.Clear();
+            foreach (var item in inventory)
+                item.BoughtThisVisit = false;
             var messages = new List<GameMessage>();
 
             foreach (var invProduct in inventory.ToList())

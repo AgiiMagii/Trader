@@ -13,17 +13,11 @@ namespace Trader.UI.Models
 {
     public class GameViewModel : ObservableObject
     {
-        private const int InventorySlotCount = 5;
-
         private readonly GameEngine engine;
 
         private decimal balance;
         private double bestScore;
         private string currentCity;
-        private string selectedProductName = string.Empty;
-        private int quantity;
-        private decimal buyPrice;
-        private decimal sellPrice;
         private string infoMessage = string.Empty;
         private bool isGameOver;
 
@@ -31,20 +25,21 @@ namespace Trader.UI.Models
         {
             this.engine = engine;
 
-            for (int i = 0; i < InventorySlotCount; i++)
+            for (int i = 0; i < engine.InventoryCapacity; i++)
                 InventorySlots.Add(new InventorySlotViewModel());
 
             TravelCommand = new RelayCommand(p => Travel(p as string));
             SelectProductCommand = new RelayCommand(p => SelectProduct(p as OfferSlotViewModel));
-            ChangeQuantityCommand = new RelayCommand(p => ChangeQuantity(Convert.ToInt32(p)));
-            BuyCommand = new RelayCommand(_ => Buy());
-            SellCommand = new RelayCommand(_ => Sell());
             SaveCommand = new RelayCommand(_ => Save());
             LoadGameCommand = new RelayCommand(_ => RequestSavedGames());
             BackToMainMenuCommand = new RelayCommand(_ => RequestMainMenu());
             StartOverCommand = new RelayCommand(_ => StartOver());
-            BuyOfferCommand = new RelayCommand(p => QuickTrade(p as OfferSlotViewModel, true));
-            SellItemCommand = new RelayCommand(p => QuickTrade(p as InventorySlotViewModel, false));
+            IncreaseOfferCommand = new RelayCommand(p => ChangeOfferQuantity(p as OfferSlotViewModel, 1));
+            DecreaseOfferCommand = new RelayCommand(p => ChangeOfferQuantity(p as OfferSlotViewModel, -1));
+            BuyOfferCommand = new RelayCommand(p => BuyOffer(p as OfferSlotViewModel));
+            SellItemCommand = new RelayCommand(p => SellInventory(p as InventorySlotViewModel));
+            IncreaseItemCommand = new RelayCommand(p => ChangeInventoryQuantity(p as InventorySlotViewModel, 1));
+            DecreaseItemCommand = new RelayCommand(p => ChangeInventoryQuantity(p as InventorySlotViewModel, -1));
         }
 
         public event Action<GameMessage> MessageRaised;
@@ -55,13 +50,14 @@ namespace Trader.UI.Models
         public ObservableCollection<InventorySlotViewModel> InventorySlots { get; } = new ObservableCollection<InventorySlotViewModel>();
 
         public ObservableCollection<CityCardViewModel> Cities { get; } = new ObservableCollection<CityCardViewModel>();
+        public ICommand IncreaseItemCommand { get; }
+        public ICommand DecreaseItemCommand { get; }
+        public ICommand IncreaseOfferCommand { get; }
+        public ICommand DecreaseOfferCommand { get; }
         public ICommand BuyOfferCommand { get; }
         public ICommand SellItemCommand { get; }
         public ICommand TravelCommand { get; }
         public ICommand SelectProductCommand { get; }
-        public ICommand ChangeQuantityCommand { get; }
-        public ICommand BuyCommand { get; }
-        public ICommand SellCommand { get; }
         public ICommand SaveCommand { get; }
         public ICommand LoadGameCommand { get; }
         public ICommand BackToMainMenuCommand { get; }
@@ -85,30 +81,6 @@ namespace Trader.UI.Models
             private set => SetProperty(ref currentCity, value);
         }
 
-        public string SelectedProductName
-        {
-            get => selectedProductName;
-            private set => SetProperty(ref selectedProductName, value);
-        }
-
-        public int Quantity
-        {
-            get => quantity;
-            private set => SetProperty(ref quantity, value);
-        }
-
-        public decimal BuyPrice
-        {
-            get => buyPrice;
-            private set => SetProperty(ref buyPrice, value);
-        }
-
-        public decimal SellPrice
-        {
-            get => sellPrice;
-            private set => SetProperty(ref sellPrice, value);
-        }
-
         public string InfoMessage
         {
             get => infoMessage;
@@ -125,8 +97,6 @@ namespace Trader.UI.Models
         {
             engine.Start(state, saveFilePath);
             IsGameOver = false;
-            SelectedProductName = string.Empty;
-            Quantity = 0;
             InfoMessage = string.Empty;
             LoadFromEngine();
         }
@@ -139,7 +109,6 @@ namespace Trader.UI.Models
             RefreshCities();
             RefreshInventory();
             RefreshBalance();
-            RefreshPrices();
         }
 
         private void RefreshCities()
@@ -149,21 +118,69 @@ namespace Trader.UI.Models
                 Cities.Add(new CityCardViewModel(city));
         }
 
-        private void QuickTrade(object card, bool buy)
+        private void BuyOffer(OfferSlotViewModel slot)
         {
-            string name = (card as OfferSlotViewModel)?.Name ?? (card as InventorySlotViewModel)?.Name;
-            if (string.IsNullOrEmpty(name))
+            if (slot == null || !slot.IsEnabled)
                 return;
 
-            SelectedProductName = name;
-            if (Quantity <= 0)
-                Quantity = 1;
-            RefreshPrices();
+            SelectOffer(slot);
+            int qty = slot.SelectedQuantity > 0 ? slot.SelectedQuantity : 1;
+            var result = engine.Buy(slot.Name, qty);
 
-            if (buy)
-                Buy();
-            else
-                Sell();
+            if (result.Success)
+            {
+                slot.Refresh();
+                slot.SelectedQuantity = 0;
+                RefreshBalance();
+                RefreshInventory();
+            }
+
+            RaiseMessages(result.Messages);
+        }
+
+        private void SellInventory(InventorySlotViewModel slot)
+        {
+            if (slot == null || !slot.CanSell)
+                return;
+
+            int qty = slot.SelectedQuantity > 0 ? slot.SelectedQuantity : 1;
+            var result = engine.Sell(slot.Name, qty);
+
+            if (result.Success)
+            {
+                slot.SelectedQuantity = 0;
+                BestScore = engine.BestScore;
+                RefreshBalance();
+                RefreshInventory();
+                IsGameOver = result.IsGameOver;
+            }
+
+            RaiseMessages(result.Messages);
+        }
+
+        private void ChangeInventoryQuantity(InventorySlotViewModel slot, int delta)
+        {
+            if (slot == null || !slot.CanSell)
+                return;
+
+            int target = Math.Max(0, Math.Min(slot.SelectedQuantity + delta, slot.AvailableQuantity));
+            if (delta > 0)
+            {
+                var evaluation = engine.EvaluateQuantity(slot.Name, target);
+                if (evaluation.Message != null)
+                    MessageRaised?.Invoke(evaluation.Message);
+                if (evaluation.Info != null)
+                    InfoMessage = evaluation.Info;
+                target = evaluation.Quantity;
+            }
+
+            slot.SelectedQuantity = target;
+        }
+
+        private void SelectOffer(OfferSlotViewModel slot)
+        {
+            foreach (var offer in Offers)
+                offer.IsSelected = offer == slot;
         }
 
         private void RefreshOffers(bool enableAll)
@@ -187,12 +204,6 @@ namespace Trader.UI.Models
             Balance = engine.Balance;
         }
 
-        private void RefreshPrices()
-        {
-            BuyPrice = engine.GetBuyCost(SelectedProductName, Quantity);
-            SellPrice = engine.GetSellRevenue(SelectedProductName, Quantity);
-        }
-
         private void RaiseMessages(IEnumerable<GameMessage> messages)
         {
             foreach (var message in messages)
@@ -213,8 +224,6 @@ namespace Trader.UI.Models
             RefreshBalance();
 
             InfoMessage = string.Empty;
-            Quantity = 0;
-            RefreshPrices();
 
             RaiseMessages(messages);
             IsGameOver = engine.IsGameOver();
@@ -222,68 +231,24 @@ namespace Trader.UI.Models
 
         private void SelectProduct(OfferSlotViewModel slot)
         {
-            if (slot == null)
+            if (slot == null || !slot.IsEnabled)
                 return;
 
-            SelectedProductName = slot.Name;
-            RefreshPrices();
+            SelectOffer(slot);
             InfoMessage = string.Empty;
         }
 
-        private void ChangeQuantity(int delta)
+        private void ChangeOfferQuantity(OfferSlotViewModel slot, int delta)
         {
-            if (engine.FindOffer(SelectedProductName) == null)
+            if (slot == null || !slot.IsEnabled)
                 return;
 
-            if (delta > 0)
-                Quantity++;
-            else if (Quantity > 0)
-                Quantity--;
+            SelectOffer(slot);
+            int max = slot.Product.Quantity;
+            if (slot.Product.Price > 0)
+                max = Math.Min(max, (int)(engine.Balance / slot.Product.Price));
 
-            var evaluation = engine.EvaluateQuantity(SelectedProductName, Quantity);
-            if (evaluation.Info != null)
-                InfoMessage = evaluation.Info;
-            if (evaluation.Message != null)
-                MessageRaised?.Invoke(evaluation.Message);
-            Quantity = evaluation.Quantity;
-
-            RefreshPrices();
-        }
-
-        private void Buy()
-        {
-            var result = engine.Buy(SelectedProductName, Quantity);
-
-            if (result.Success)
-            {
-                Offers.FirstOrDefault(o => o.Product == result.Offer)?.Refresh();
-                Quantity = 0;
-                SelectedProductName = string.Empty;
-                RefreshPrices();
-                RefreshBalance();
-                RefreshInventory();
-            }
-
-            RaiseMessages(result.Messages);
-        }
-
-        private void Sell()
-        {
-            var result = engine.Sell(SelectedProductName, Quantity);
-
-            if (result.Success)
-            {
-                Quantity = 0;
-                SelectedProductName = string.Empty;
-                InfoMessage = string.Empty;
-                BestScore = engine.BestScore;
-                RefreshPrices();
-                RefreshBalance();
-                RefreshInventory();
-                IsGameOver = result.IsGameOver;
-            }
-
-            RaiseMessages(result.Messages);
+            slot.SelectedQuantity = Math.Max(0, Math.Min(slot.SelectedQuantity + delta, max));
         }
 
         private void Save()

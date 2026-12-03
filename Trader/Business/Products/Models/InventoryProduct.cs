@@ -11,6 +11,7 @@ namespace Trader.Business.Products.Models
         public Freshness Freshness { get; set; }
         public int TicksToExpire { get; set; }
         public decimal PurchasePrice { get; set; }
+        public bool BoughtThisVisit { get; set; }
 
     }
 }

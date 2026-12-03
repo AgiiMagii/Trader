@@ -3,8 +3,8 @@
   "MinTravelCost": 1,
   "Cities": [
     { "Name": "London",    "X": 0,     "Y": 0 },
-    { "Name": "Paris", "UnlockBalance": 500,     "X": 210,   "Y": -270 },
-    { "Name": "Amsterdam", "UnlockBalance": 500, "X": 360,   "Y": 190 },
+    { "Name": "Paris",     "X": 0,     "Y": 0 },
+    { "Name": "Amsterdam", "X": 0,     "Y": 0 },
     { "Name": "Berlin", "UnlockBalance": 1500,    "X": 930,   "Y": 250 },
     { "Name": "Milan", "UnlockBalance": 3000,     "X": 680,   "Y": -640 },
     { "Name": "Rome", "UnlockBalance": 5000,      "X": 1000,  "Y": -1030 },
