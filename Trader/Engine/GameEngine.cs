@@ -399,6 +399,7 @@ namespace Trader.Engine
             bestScoreService.UpdateBestScore(player.GameName, score);
 
             result.Success = true;
+            
             result.Messages.Add(new GameMessage($"You sold {allowedToSell} units of {invProduct.Name}, and earned {totalRevenue:F2}\u20AC.", MessageType.Info));
             return result;
         }

@@ -216,7 +216,7 @@
                                     VerticalAlignment="Center">
 
                                                         <Button Content="&#8722;" Style="{StaticResource GlassSmallButton}" FontSize="20" Width="36" Height="36" Margin="3" Command="{Binding DataContext.DecreaseOfferCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"/>
-                                                        <Label Content="{Binding SelectedQuantity}" FontSize="20" FontWeight="Bold" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Width="40" Height="36" Background="White" BorderBrush="Gray" BorderThickness="1" Margin="3"/>
+                                                        <TextBlock Text="{Binding SelectedQuantity}" FontSize="20" FontWeight="Bold" TextAlignment="Center" VerticalAlignment="Center"  Width="40" Height="36" Background="White"/>
 
                                                         
 
@@ -255,15 +255,15 @@
             <Border Grid.Column="2" Background="#80D3D3D3" Margin="5" Style="{StaticResource BorderStyle1}">
                 <Grid Margin="8">
                     <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="100"/>
+                        <RowDefinition Height="230"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
                     <StackPanel Grid.Row="0" HorizontalAlignment="Right">
                         <TextBlock FontWeight="Bold" FontSize="22" HorizontalAlignment="Right" Text="{Binding Balance, StringFormat={}{0:F2}&#8364;}"/>
                         <TextBlock FontSize="14" HorizontalAlignment="Right" Text="{Binding BestScore, StringFormat=Best: {0:F2}&#8364;}"/>
                     </StackPanel>
-                    <WrapPanel Grid.Row="1" x:Name="MessagePanel" Margin="0,6">
+                    <WrapPanel Grid.Row="1" x:Name="MessagePanel" Margin="30,0,0,0">
                         <TextBlock Style="{StaticResource MessageTextStyle}" TextWrapping="Wrap" Text="{Binding InfoMessage}"/>
                     </WrapPanel>
                     <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
@@ -275,11 +275,13 @@
                             </ItemsControl.ItemsPanel>
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <Border Margin="4" Padding="6" CornerRadius="12" MinHeight="150" Background="#CCFFFFFF"
+                                    <Border Margin="4" Padding="6" CornerRadius="12" Width="150" MinHeight="150" Background="White"
                                             Visibility="{Binding HasProduct, Converter={StaticResource BoolToVis}}">
                                         <StackPanel>
-                                            <Image Source="{Binding ImagePath}" MaxHeight="80" Stretch="Uniform"/>
-                                            <TextBlock HorizontalAlignment="Center" FontWeight="SemiBold" TextWrapping="Wrap" TextAlignment="Center" Text="{Binding Text}"/>
+                                            <Border CornerRadius="10" Background="{Binding ProductFreshness, Converter={StaticResource FreshnessToBrush}}">
+                                                <Image Source="{Binding ImagePath}" MaxHeight="80" Stretch="Uniform"/>
+                                            </Border>
+                                            <TextBlock HorizontalAlignment="Center" FontWeight="SemiBold" TextWrapping="Wrap" TextAlignment="Left" Text="{Binding Text}"/>
                                             <TextBlock Visibility="{Binding CanSell, Converter={StaticResource BoolToVis}}" HorizontalAlignment="Center" FontSize="11" Text="{Binding ProfitText}">
                                                 <TextBlock.Style>
                                                     <Style TargetType="TextBlock">
@@ -297,15 +299,17 @@
                                             </TextBlock>
                                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
                                                         Visibility="{Binding CanSell, Converter={StaticResource BoolToVis}}">
-                                                <Button Content="&#8722;" Style="{StaticResource GlassSmallButton}" Width="28" Height="28" Margin="2"
+                                                <Button Content="&#8722;" Style="{StaticResource GlassSmallButton}" Width="20" Height="28" Margin="2"
                                                         Command="{Binding DataContext.DecreaseItemCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                         CommandParameter="{Binding}"/>
                                                 <TextBlock Text="{Binding SelectedQuantity}" Width="28" TextAlignment="Center" VerticalAlignment="Center" FontWeight="Bold"/>
-                                                <Button Content="+" Style="{StaticResource GlassSmallButton}" Width="28" Height="28" Margin="2"
+                                                <Button Content="+" Style="{StaticResource GlassSmallButton}" Width="20" Height="28" Margin="2"
                                                         Command="{Binding DataContext.IncreaseItemCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                         CommandParameter="{Binding}"/>
                                             </StackPanel>
-                                            <Button Content="Sell" Style="{StaticResource GlassSmallButton}" Margin="0,3,0,0"
+                                            <Button Content="Sell" Style="{StaticResource GlassSmallButton}" Height="30" Background="#C9EBC9"
+Foreground="#24452D"
+BorderBrush="#C9EBC9" Margin="0,3,0,0"
                                                     Visibility="{Binding CanSell, Converter={StaticResource BoolToVis}}"
                                                     Command="{Binding DataContext.SellItemCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                     CommandParameter="{Binding}"/>

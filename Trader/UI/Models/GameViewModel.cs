@@ -126,6 +126,7 @@ namespace Trader.UI.Models
             SelectOffer(slot);
             int qty = slot.SelectedQuantity > 0 ? slot.SelectedQuantity : 1;
             var result = engine.Buy(slot.Name, qty);
+            InfoMessage = string.Empty;
 
             if (result.Success)
             {
@@ -145,6 +146,7 @@ namespace Trader.UI.Models
 
             int qty = slot.SelectedQuantity > 0 ? slot.SelectedQuantity : 1;
             var result = engine.Sell(slot.Name, qty);
+            InfoMessage = string.Empty;
 
             if (result.Success)
             {
