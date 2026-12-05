@@ -67,6 +67,7 @@
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
+                                <StackPanel HorizontalAlignment="Center">
                                 <Button Style="{StaticResource GlassButtonStyle}" Margin="4" Width="140" Height="140"
                                         IsEnabled="{Binding CanTravel}"
                                         Command="{Binding DataContext.TravelCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
@@ -79,6 +80,24 @@
                                         </StackPanel>
                                     </Grid>
                                 </Button>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6"
+                                            Visibility="{Binding HasWants, Converter={StaticResource BoolToVis}}">
+                                    <TextBlock Text="Wants:" FontSize="12" FontWeight="SemiBold" Foreground="#202522" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                    <ItemsControl ItemsSource="{Binding WantImages}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <StackPanel Orientation="Horizontal"/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Image Source="{Binding}" Width="24" Height="24" Margin="1,0" Stretch="Uniform"/>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                                </StackPanel>
+                                
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>

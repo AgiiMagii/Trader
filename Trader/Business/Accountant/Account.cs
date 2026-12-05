@@ -10,10 +10,6 @@ namespace Trader.Business.Accountant
     {
         private decimal Balance { get; set; }
 
-        public Account(decimal balance = 100.00m)
-        {
-            Balance = balance;
-        }
         public void IncreaseBalance(decimal amount)
         {
             Balance += amount;

@@ -146,7 +146,12 @@ namespace Trader.Engine
                 IsCurrent = name == player.CurrentCity,
                 IsUnlocked = travelService.IsUnlocked(name, Progress),
                 UnlockBalance = travelService.GetUnlockBalance(name),
-                TravelCost = travelService.GetTravelCost(player.CurrentCity, name)
+                TravelCost = travelService.GetTravelCost(player.CurrentCity, name),
+                WantImages = name != player.CurrentCity && markets.ContainsKey(name) && travelService.IsUnlocked(name, Progress)
+                    ? markets[name].Wants
+                        .Where(w => w.MaxDemand > 0 && player.Inventory.Any(i => i.Name == w.Name && i.Quantity > 0))
+                        .Select(w => w.ImagePath).Distinct().ToList()
+                    : new List<string>()
             }).ToList();
         }
 

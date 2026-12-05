@@ -127,6 +127,7 @@ namespace Trader.UI.Models
             if (result.Success)
             {
                 slot.Refresh();
+                RefreshCities();
                 slot.SelectedQuantity = 0;
                 RefreshBalance();
                 RefreshInventory();

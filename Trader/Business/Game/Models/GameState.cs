@@ -16,7 +16,7 @@ namespace Trader.Business.Game
 
         public GameState()
         {
-            PlayerBalance = 100;
+            PlayerBalance = 500;
             Inventory = new List<InventoryProduct>();
             Markets = new Dictionary<string, Trader.Business.Cities.CityMarket>();
             ToRemove = new List<InventoryProduct>();
