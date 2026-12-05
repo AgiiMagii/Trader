@@ -7,22 +7,14 @@ namespace Trader.UI.Models
     {
         private InventoryProduct product;
         private decimal? unitRevenue;
-        private int selectedQuantity;
 
-        public int SelectedQuantity
-        {
-            get => selectedQuantity;
-            set => SetProperty(ref selectedQuantity, value);
-        }
-
-        public int AvailableQuantity => product?.Quantity ?? 0;
-        public bool CanSell => product != null && !product.BoughtThisVisit && unitRevenue.HasValue;
+        public InventoryProduct Product => product;
+        public int AvailableQuantity => product?.Quantity ?? 0;        public bool CanSell => product != null && !product.BoughtThisVisit && unitRevenue.HasValue;
 
         public void SetProduct(InventoryProduct value, decimal? revenuePerUnit = null)
         {
             product = value;
             unitRevenue = revenuePerUnit;
-            SelectedQuantity = product == null ? 0 : System.Math.Min(selectedQuantity, product.Quantity);
             OnPropertyChanged(nameof(CanSell));
             OnPropertyChanged(nameof(AvailableQuantity));
             OnPropertyChanged(nameof(Name));

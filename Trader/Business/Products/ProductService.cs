@@ -26,15 +26,6 @@ namespace Trader.Business.Products
             return offers.FirstOrDefault(p => p.Name == productName);
         }
 
-        public InventoryProduct FindForSale(List<InventoryProduct> inventory, string productName)
-        {
-            return inventory
-                .Where(p => p.Name == productName && !p.BoughtThisVisit)
-                .OrderBy(p => p.Freshness)
-                .ThenBy(p => p.TicksToExpire)
-                .FirstOrDefault();
-        }
-
         public bool HasProducts(List<InventoryProduct> inventory)
         {
             return inventory.Count > 0 && inventory.Any(item => item.Quantity > 0);

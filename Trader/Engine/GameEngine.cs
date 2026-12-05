@@ -244,13 +244,15 @@ namespace Trader.Engine
             return pricingService.CalculateDiscountedSellPrice(cityOffer.Price, invProduct.Freshness, quantity);
         }
 
-        public QuantityEvaluation EvaluateQuantity(string productName, int quantity)
+        public QuantityEvaluation EvaluateQuantity(InventoryProduct invProduct, int quantity)
         {
             var evaluation = new QuantityEvaluation { Quantity = quantity };
+            if (invProduct == null)
+                return evaluation;
+            string productName = invProduct.Name;
 
             MarketProduct cityOffer = FindWant(productName);
-            InventoryProduct invProduct = productService.Find(player.Inventory, productName);
-            if (cityOffer == null || invProduct == null)
+            if (cityOffer == null)
                 return evaluation;
 
             int maxSell = cityService.GetRemainingDemand(market, productName);
@@ -328,22 +330,16 @@ namespace Trader.Engine
             return result;
         }
 
-        public TradeResult Sell(string productName, int quantity)
+        public TradeResult Sell(InventoryProduct invProduct, int quantity)
         {
             var result = new TradeResult();
 
-            if (string.IsNullOrEmpty(productName))
-            {
-                result.Messages.Add(new GameMessage("Please select a valid product and quantity to sell.", MessageType.Error));
-                return result;
-            }
-
-            InventoryProduct invProduct = productService.FindForSale(player.Inventory, productName);
-            if (invProduct == null)
+            if (invProduct == null || !player.Inventory.Contains(invProduct) || invProduct.BoughtThisVisit)
             {
                 result.Messages.Add(new GameMessage("Please select a product to sell.", MessageType.Error));
                 return result;
             }
+            string productName = invProduct.Name;
             if (quantity > invProduct.Quantity)
             {
                 result.Messages.Add(new GameMessage($"Cannot sell more than {invProduct.Quantity} units of {invProduct.Name}.", MessageType.Warning));

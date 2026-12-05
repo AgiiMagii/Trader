@@ -38,8 +38,6 @@ namespace Trader.UI.Models
             DecreaseOfferCommand = new RelayCommand(p => ChangeOfferQuantity(p as OfferSlotViewModel, -1));
             BuyOfferCommand = new RelayCommand(p => BuyOffer(p as OfferSlotViewModel));
             SellItemCommand = new RelayCommand(p => SellInventory(p as InventorySlotViewModel));
-            IncreaseItemCommand = new RelayCommand(p => ChangeInventoryQuantity(p as InventorySlotViewModel, 1));
-            DecreaseItemCommand = new RelayCommand(p => ChangeInventoryQuantity(p as InventorySlotViewModel, -1));
         }
 
         public event Action<GameMessage> MessageRaised;
@@ -50,8 +48,6 @@ namespace Trader.UI.Models
         public ObservableCollection<InventorySlotViewModel> InventorySlots { get; } = new ObservableCollection<InventorySlotViewModel>();
 
         public ObservableCollection<CityCardViewModel> Cities { get; } = new ObservableCollection<CityCardViewModel>();
-        public ICommand IncreaseItemCommand { get; }
-        public ICommand DecreaseItemCommand { get; }
         public ICommand IncreaseOfferCommand { get; }
         public ICommand DecreaseOfferCommand { get; }
         public ICommand BuyOfferCommand { get; }
@@ -124,7 +120,7 @@ namespace Trader.UI.Models
                 return;
 
             SelectOffer(slot);
-            int qty = slot.SelectedQuantity > 0 ? slot.SelectedQuantity : 1;
+            int qty = slot.SelectedQuantity > 0 ? slot.SelectedQuantity : slot.Product.Quantity;
             var result = engine.Buy(slot.Name, qty);
             InfoMessage = string.Empty;
 
@@ -144,39 +140,20 @@ namespace Trader.UI.Models
             if (slot == null || !slot.CanSell)
                 return;
 
-            int qty = slot.SelectedQuantity > 0 ? slot.SelectedQuantity : 1;
-            var result = engine.Sell(slot.Name, qty);
+            int qty = slot.AvailableQuantity;
+            var result = engine.Sell(slot.Product, qty);
             InfoMessage = string.Empty;
 
             if (result.Success)
             {
-                slot.SelectedQuantity = 0;
                 BestScore = engine.BestScore;
                 RefreshBalance();
                 RefreshInventory();
+                RefreshCities();
                 IsGameOver = result.IsGameOver;
             }
 
             RaiseMessages(result.Messages);
-        }
-
-        private void ChangeInventoryQuantity(InventorySlotViewModel slot, int delta)
-        {
-            if (slot == null || !slot.CanSell)
-                return;
-
-            int target = Math.Max(0, Math.Min(slot.SelectedQuantity + delta, slot.AvailableQuantity));
-            if (delta > 0)
-            {
-                var evaluation = engine.EvaluateQuantity(slot.Name, target);
-                if (evaluation.Message != null)
-                    MessageRaised?.Invoke(evaluation.Message);
-                if (evaluation.Info != null)
-                    InfoMessage = evaluation.Info;
-                target = evaluation.Quantity;
-            }
-
-            slot.SelectedQuantity = target;
         }
 
         private void SelectOffer(OfferSlotViewModel slot)

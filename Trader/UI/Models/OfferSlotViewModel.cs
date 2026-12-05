@@ -20,7 +20,11 @@ namespace Trader.UI.Models
         public int SelectedQuantity
         {
             get => selectedQuantity;
-            set => SetProperty(ref selectedQuantity, value);
+            set
+            {
+                if (SetProperty(ref selectedQuantity, value))
+                    OnPropertyChanged(nameof(BuyText));
+            }
         }
 
         public bool IsSelected
@@ -29,6 +33,7 @@ namespace Trader.UI.Models
             set => SetProperty(ref isSelected, value);
         }
 
+        public string BuyText => selectedQuantity > 0 ? "Buy" : "Buy All";
         public string QuantityText => $"{Product.Quantity} pcs";
         public string PriceText => $"{Product.Price:F2}\u20AC";
 

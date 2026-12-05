@@ -225,7 +225,7 @@
                                                 </Grid>
 
                                                 <!-- BUY -->
-                                                <Button Content="Buy"
+                                                <Button Content="{Binding BuyText}"
                             Height="42"
                             HorizontalAlignment="Stretch"
                             Style="{StaticResource GlassSmallButton}"
@@ -275,11 +275,11 @@
                             </ItemsControl.ItemsPanel>
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <Border Margin="4" Padding="6" CornerRadius="12" Width="150" MinHeight="150" Background="White"
+                                    <Border Margin="4" Padding="6" CornerRadius="12" Width="180" Height="180" Background="White"
                                             Visibility="{Binding HasProduct, Converter={StaticResource BoolToVis}}">
                                         <StackPanel>
                                             <Border CornerRadius="10" Background="{Binding ProductFreshness, Converter={StaticResource FreshnessToBrush}}">
-                                                <Image Source="{Binding ImagePath}" MaxHeight="80" Stretch="Uniform"/>
+                                                <Image Source="{Binding ImagePath}" MaxHeight="80" Stretch="Uniform" Margin="5"/>
                                             </Border>
                                             <TextBlock HorizontalAlignment="Center" FontWeight="SemiBold" TextWrapping="Wrap" TextAlignment="Left" Text="{Binding Text}"/>
                                             <TextBlock Visibility="{Binding CanSell, Converter={StaticResource BoolToVis}}" HorizontalAlignment="Center" FontSize="11" Text="{Binding ProfitText}">
@@ -297,19 +297,13 @@
                                                     </Style>
                                                 </TextBlock.Style>
                                             </TextBlock>
-                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
-                                                        Visibility="{Binding CanSell, Converter={StaticResource BoolToVis}}">
-                                                <Button Content="&#8722;" Style="{StaticResource GlassSmallButton}" Width="20" Height="28" Margin="2"
-                                                        Command="{Binding DataContext.DecreaseItemCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                                        CommandParameter="{Binding}"/>
-                                                <TextBlock Text="{Binding SelectedQuantity}" Width="28" TextAlignment="Center" VerticalAlignment="Center" FontWeight="Bold"/>
-                                                <Button Content="+" Style="{StaticResource GlassSmallButton}" Width="20" Height="28" Margin="2"
-                                                        Command="{Binding DataContext.IncreaseItemCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                                        CommandParameter="{Binding}"/>
-                                            </StackPanel>
-                                            <Button Content="Sell" Style="{StaticResource GlassSmallButton}" Height="30" Background="#C9EBC9"
+                                            <Button Content="Sell"
+Style="{StaticResource GlassSmallButton}"
+Background="#C9EBC9"
 Foreground="#24452D"
-BorderBrush="#C9EBC9" Margin="0,3,0,0"
+BorderBrush="#C9EBC9"
+                                                    Margin="10,10,10,0"
+                                                    Height="30"
                                                     Visibility="{Binding CanSell, Converter={StaticResource BoolToVis}}"
                                                     Command="{Binding DataContext.SellItemCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                     CommandParameter="{Binding}"/>
