@@ -16,8 +16,8 @@ namespace Trader.UI.Models
         public string DisplayName => Regex.Replace(info.Name, "(?<=[a-z])(?=[A-Z])", " ");
         public string ImagePath => $"/UI/Assets/Images/{info.Name}.png";
         public bool CanTravel => info.IsUnlocked && !info.IsCurrent;
-        public double ImageOpacity => info.IsUnlocked ? 1.0 : 0.35;
-        public System.Collections.Generic.IReadOnlyList<string> WantImages => info.WantImages;
+        public bool IsUnlocked => info.IsUnlocked;
+        public double ImageOpacity => info.IsUnlocked ? 1.0 : 0.35;        public System.Collections.Generic.IReadOnlyList<string> WantImages => info.WantImages;
         public bool HasWants => info.IsUnlocked && info.WantImages.Count > 0;
 
         public string InfoText
