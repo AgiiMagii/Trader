@@ -1,15 +1,112 @@
 [
-  { "ProductType": "Strawberry",    "ProductPriceCategory": "Low" },
-  { "ProductType": "Cherry",        "ProductPriceCategory": "Medium" },
-  { "ProductType": "Lemon",         "ProductPriceCategory": "Medium" },
-  { "ProductType": "Orange",        "ProductPriceCategory": "Medium" },
-  { "ProductType": "Passionfruit", "UnlockBalance": 2000,  "ProductPriceCategory": "Medium" },
-  { "ProductType": "Pomegranate", "UnlockBalance": 1200,   "ProductPriceCategory": "Medium" },
-  { "ProductType": "Watermelon", "UnlockBalance": 800,    "ProductPriceCategory": "Medium" },
-  { "ProductType": "BreadPretzel",  "ProductPriceCategory": "Medium" },
-  { "ProductType": "CocaCola",      "ProductPriceCategory": "Medium" },
-  { "ProductType": "Fish", "UnlockBalance": 300,          "ProductPriceCategory": "Medium" },
-  { "ProductType": "Cheese", "UnlockBalance": 500,        "ProductPriceCategory": "Medium" },
-  { "ProductType": "MapleSyrup", "UnlockBalance": 4000,    "ProductPriceCategory": "High" }
+  {
+    "ProductType": "Croissant",
+    "ProductPriceCategory": "Low"
+  },
+  {
+    "ProductType": "Soda",
+    "ProductPriceCategory": "Low"
+  },
+  {
+    "ProductType": "Oranges",
+    "ProductPriceCategory": "Low"
+  },
+  {
+    "ProductType": "Milk",
+    "ProductPriceCategory": "Low"
+  },
+  {
+    "ProductType": "Cabbage",
+    "ProductPriceCategory": "Low"
+  },
+  {
+    "ProductType": "Carrots",
+    "ProductPriceCategory": "Low"
+  },
+  {
+    "ProductType": "Onions",
+    "UnlockBalance": 1000,
+    "ProductPriceCategory": "Low"
+  },
+  {
+    "ProductType": "Eggs",
+    "UnlockBalance": 1000,
+    "ProductPriceCategory": "Medium"
+  },
+  {
+    "ProductType": "Fish",
+    "UnlockBalance": 1000,
+    "ProductPriceCategory": "Medium"
+  },
+  {
+    "ProductType": "Lemons",
+    "UnlockBalance": 1500,
+    "ProductPriceCategory": "Medium"
+  },
+  {
+    "ProductType": "Sausage",
+    "UnlockBalance": 1500,
+    "ProductPriceCategory": "Medium"
+  },
+  {
+    "ProductType": "Jam",
+    "UnlockBalance": 2000,
+    "ProductPriceCategory": "Medium"
+  },
+  {
+    "ProductType": "Rice",
+    "UnlockBalance": 2000,
+    "ProductPriceCategory": "Medium"
+  },
+  {
+    "ProductType": "Cheese",
+    "UnlockBalance": 2000,
+    "ProductPriceCategory": "High"
+  },
+  {
+    "ProductType": "Watermelon",
+    "UnlockBalance": 2500,
+    "ProductPriceCategory": "Medium"
+  },
+  {
+    "ProductType": "Blueberries",
+    "UnlockBalance": 2500,
+    "ProductPriceCategory": "Medium"
+  },
+  {
+    "ProductType": "Honey",
+    "UnlockBalance": 3000,
+    "ProductPriceCategory": "High"
+  },
+  {
+    "ProductType": "Steak",
+    "UnlockBalance": 3000,
+    "ProductPriceCategory": "High"
+  },
+  {
+    "ProductType": "Avocado",
+    "UnlockBalance": 3500,
+    "ProductPriceCategory": "Medium"
+  },
+  {
+    "ProductType": "Oil",
+    "UnlockBalance": 3500,
+    "ProductPriceCategory": "High"
+  },
+  {
+    "ProductType": "Pineapple",
+    "UnlockBalance": 4000,
+    "ProductPriceCategory": "High"
+  },
+  {
+    "ProductType": "Coffee",
+    "UnlockBalance": 4000,
+    "ProductPriceCategory": "VeryHigh"
+  },
+  {
+    "ProductType": "Nuts",
+    "UnlockBalance": 4500,
+    "ProductPriceCategory": "VeryHigh"
+  }
 ]
 

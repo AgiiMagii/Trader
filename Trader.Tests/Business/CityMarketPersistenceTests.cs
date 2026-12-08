@@ -26,7 +26,7 @@ namespace Trader.Tests.Business
             };
             var catalog = new List<ProductConfig>
             {
-                new ProductConfig { ProductType = ProductType.Cherry, ProductPriceCategory = ProductPriceCategory.Low },
+                new ProductConfig { ProductType = ProductType.Carrots, ProductPriceCategory = ProductPriceCategory.Low },
                 new ProductConfig { ProductType = ProductType.Fish, ProductPriceCategory = ProductPriceCategory.Low }
             };
             return new CityService(new ProductFactory(new RandomService(7), catalog, profiles));

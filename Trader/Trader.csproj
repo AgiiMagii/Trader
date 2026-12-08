@@ -174,8 +174,30 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <Resource Include="UI\Assets\Images\Avocado.png" />
+    <Resource Include="UI\Assets\Images\Blueberries.png" />
+    <Resource Include="UI\Assets\Images\Cabbage.png" />
+    <Resource Include="UI\Assets\Images\Carrots.png" />
+    <Resource Include="UI\Assets\Images\CoffeeBeans.png" />
+    <Resource Include="UI\Assets\Images\Croissant.png" />
+    <Resource Include="UI\Assets\Images\FishSteak.png" />
+    <Resource Include="UI\Assets\Images\Honey.png" />
+    <Resource Include="UI\Assets\Images\Jam.png" />
+    <Resource Include="UI\Assets\Images\Lemons.png" />
+    <Resource Include="UI\Assets\Images\MilkBottle.png" />
+    <Resource Include="UI\Assets\Images\Nuts.png" />
+    <Resource Include="UI\Assets\Images\OliveOil.png" />
+    <Resource Include="UI\Assets\Images\Onions.png" />
+    <Resource Include="UI\Assets\Images\Oranges.png" />
+    <Resource Include="UI\Assets\Images\Pineapple.png" />
+    <Resource Include="UI\Assets\Images\Rice.png" />
+    <Resource Include="UI\Assets\Images\SalmonSteak.png" />
+    <Resource Include="UI\Assets\Images\Sausage.png" />
+    <Resource Include="UI\Assets\Images\Soda.png" />
+    <Resource Include="UI\Assets\Images\Steak.png" />
+    <Resource Include="UI\Assets\Images\SwissCheese.png" />
+    <Resource Include="UI\Assets\Images\Watermelons.png" />
     <Resource Include="UI\Assets\Images\Eggs.png" />
-    <Resource Include="UI\Assets\Images\Milk.png" />
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -199,46 +221,10 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="UI\Assets\Images\BreadPretzel.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="UI\Assets\Images\Cheese.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="UI\Assets\Images\Cherry.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="UI\Assets\Images\CocaCola.png" />
-  </ItemGroup>
-  <ItemGroup>
     <Resource Include="UI\Assets\Images\Decrease.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="UI\Assets\Images\Fish.png" />
-  </ItemGroup>
-  <ItemGroup>
     <Resource Include="UI\Assets\Images\Increase.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="UI\Assets\Images\Lemon.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="UI\Assets\Images\MapleSyrup.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="UI\Assets\Images\Orange.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="UI\Assets\Images\Passionfruit.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="UI\Assets\Images\Pomegranate.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="UI\Assets\Images\Strawberry.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="UI\Assets\Images\Watermelon.png" />
   </ItemGroup>
   <ItemGroup>
     <Resource Include="UI\Assets\Backgrounds\Beautiful city.jpeg" />

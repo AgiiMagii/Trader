@@ -34,7 +34,7 @@ namespace Trader.Tests.Business
         {
             return new List<ProductConfig>
             {
-                new ProductConfig { ProductType = ProductType.Cherry, ProductPriceCategory = ProductPriceCategory.Low },
+                new ProductConfig { ProductType = ProductType.Carrots, ProductPriceCategory = ProductPriceCategory.Low },
                 new ProductConfig { ProductType = ProductType.Cheese, ProductPriceCategory = ProductPriceCategory.High },
                 new ProductConfig { ProductType = ProductType.Fish, ProductPriceCategory = ProductPriceCategory.High }
             };

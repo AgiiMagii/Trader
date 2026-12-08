@@ -29,13 +29,13 @@ namespace Trader.Tests.Business
             };
             var catalog = new List<ProductConfig>
             {
-                new ProductConfig { ProductType = ProductType.Cherry, ProductPriceCategory = ProductPriceCategory.Low },
+                new ProductConfig { ProductType = ProductType.Carrots, ProductPriceCategory = ProductPriceCategory.Low },
                 new ProductConfig { ProductType = ProductType.Fish, ProductPriceCategory = ProductPriceCategory.Low, UnlockBalance = 500 }
             };
             var factory = new ProductFactory(new RandomService(1), catalog, profiles);
 
             Assert.AreEqual(1, factory.CreateMarketProducts(5, 100).Count);
-            Assert.AreEqual(ProductType.Cherry, factory.CreateMarketProducts(5, 100).Single().Type);
+            Assert.AreEqual(ProductType.Carrots, factory.CreateMarketProducts(5, 100).Single().Type);
             Assert.AreEqual(2, factory.CreateMarketProducts(5, 500).Count);
         }
 
