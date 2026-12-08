@@ -113,10 +113,8 @@
 
             <Grid Grid.Column="1" x:Name="ProductsGrid" Margin="5,0,5,0">
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="80"/>
+                    <RowDefinition Height="90"/>
                     <!-- City label -->
-                    <RowDefinition Height="190"/>
-                    <!-- Messages -->
                     <RowDefinition Height="*"/>
                     <!-- Offers -->
                 </Grid.RowDefinitions>
@@ -126,16 +124,11 @@
                     <Label x:Name="CityLabel" Content="{Binding CurrentCity}"
                         VerticalAlignment="Top"
                         HorizontalAlignment="Center"
-                        FontSize="50"
+                        FontSize="60"
                         VerticalContentAlignment="Center"
                         Style="{StaticResource CityGlowText}"/>
                 </Grid>
-                <Grid Grid.Row="1">
-                    <!-- Messages -->
-                    <StackPanel x:Name="MessagePanel" Orientation="Vertical" HorizontalAlignment="Center">
-                        <TextBlock Style="{StaticResource MessageTextStyle}" TextWrapping="Wrap" Text="{Binding InfoMessage}"/>
-                    </StackPanel>
-                </Grid>
+                
 
                 
 
@@ -143,7 +136,7 @@
                 <Grid Grid.Row="2">
                     <!-- Pogu tīkls -->
                     <Grid VerticalAlignment="Bottom">
-                        <ItemsControl x:Name="OfferGrid" ItemsSource="{Binding Offers}" Margin="10" Panel.ZIndex="1">
+                        <ItemsControl x:Name="OfferGrid" ItemsSource="{Binding Offers}" Margin="1" Panel.ZIndex="1">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate>
                                     <UniformGrid Rows="2" Columns="3"/>
@@ -152,9 +145,9 @@
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
 
-                                    <Border Width="220"
+                                    <Border Width="250"
                                             Padding="0"
-                                            Margin="5"
+                                            Margin="0,0,0,15"
                                             CornerRadius="18"
                                             Background="#80D3D3D3"
                                             BorderThickness="1"
@@ -168,32 +161,17 @@
                                         <StackPanel>
 
                                             <!-- IMAGE AREA -->
-                                            <Border Height="120" CornerRadius="17,17,0,0" >
-                                                <Border.Background>
-                                                        <RadialGradientBrush
-                                                            Center="0.5,0.45"
-                                                            GradientOrigin="0.5,0.45"
-                                                            RadiusX="0.6"
-                                                            RadiusY="0.6">
-
-                                                            <GradientStop Color="White" Offset="0"/>
-                                                            <GradientStop Color="#F4F3F1" Offset="0.5"/>
-                                                        <GradientStop Color="#80D3D3D3" Offset="1"/>
-
-                                                        </RadialGradientBrush>
-                                                    </Border.Background>
-                                                    <Grid>
-
-                                                        <Image Source="{Binding ImagePath}"
-                               Style="{StaticResource ProductImageStyle}"
-                               MaxWidth="110"
-                               MaxHeight="110"/>
-                                                </Grid>
+                                            <Border Height="225" Margin="5" CornerRadius="17,17,0,0">
+                                                
+                                                    <Border.Background      >
+                                                    <ImageBrush ImageSource="{Binding ImagePath}"
+                               Stretch="Fill"/>
+                                                </Border.Background>
                                             </Border>
 
                                             <!-- PRODUCT DETAILS -->
                                             <StackPanel 
-                            Margin="15,6,15,8">
+                            Margin="15,2,15,8">
 
                                                 <!-- NAME -->
                                                 <TextBlock Text="{Binding Name}"
@@ -206,7 +184,7 @@
                                                 <!-- PRICE -->
                                                 <TextBlock Text="{Binding PriceText}"
                                FontSize="14"
-                               Foreground="#777777"
+                               Foreground="#202522"
                                Margin="0,0,0,2"/>
 
                                                 <TextBlock Text="{Binding QuantityText}"
@@ -216,22 +194,19 @@
                                                            Margin="0,0,0,10"/>
 
                                                 <!-- QUANTITY -->
-                                                <Grid Margin="0,0,0,15">
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="*"/>
-                                                        <ColumnDefinition Width="Auto"/>
-                                                    </Grid.ColumnDefinitions>
+                                                <Grid Margin="0,0,0,5">
+                                                    <StackPanel
+                                                        Orientation="Horizontal"
+                                                        VerticalAlignment="Center"
+                                                        HorizontalAlignment="Center">
+                                                        
 
-                                                    <StackPanel Grid.Column="1"
-                                    Orientation="Horizontal"
-                                    VerticalAlignment="Center">
-
-                                                        <Button Content="&#8722;" Style="{StaticResource GlassSmallButton}" FontSize="20" Width="36" Height="36" Margin="3" Command="{Binding DataContext.DecreaseOfferCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"/>
-                                                        <TextBlock Text="{Binding SelectedQuantity}" FontSize="20" FontWeight="Bold" TextAlignment="Center" VerticalAlignment="Center"  Width="40" Height="36"/>
+                                                        <Button Content="&#8722;" Style="{StaticResource GlassSmallButton}" FontSize="20" Height="36" Command="{Binding DataContext.DecreaseOfferCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"/>
+                                                        <TextBlock Text="{Binding SelectedQuantity}" FontSize="20" FontWeight="Bold" TextAlignment="Center" VerticalAlignment="Center"  Width="35" Height="36"/>
 
                                                         
 
-                                                        <Button Content="+" Style="{StaticResource GlassSmallButton}" FontSize="20" Width="36" Height="36" Margin="3" Command="{Binding DataContext.IncreaseOfferCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"/>
+                                                        <Button Content="+" Style="{StaticResource GlassSmallButton}" FontSize="20" Height="36" Command="{Binding DataContext.IncreaseOfferCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"/>
                                                     </StackPanel>
                                                 </Grid>
 
@@ -263,8 +238,9 @@
             <Border Grid.Column="2" Background="#80D3D3D3" Style="{StaticResource BorderStyle1}">
                 <Grid Margin="8">
                     <Grid.RowDefinitions>
-                        <RowDefinition Height="100"/>
-                        <RowDefinition Height="600"/>
+                        <RowDefinition Height="80"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="95"/>
                     </Grid.RowDefinitions>
                     <Border Margin="0,0,0,8" Background="#80D3D3D3" Style="{StaticResource BorderStyle1}">
                         <StackPanel Grid.Row="0" HorizontalAlignment="Right">
@@ -282,11 +258,13 @@
                             </ItemsControl.ItemsPanel>
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <Border Margin="0,0,15,0" CornerRadius="12" Width="180" Height="180" Background="#80D3D3D3" Style="{StaticResource BorderStyle1}"
+                                    <Border Margin="0,0,15,8" CornerRadius="12" Width="180" Height="240" Background="#80D3D3D3" Style="{StaticResource BorderStyle1}"
                                             Visibility="{Binding HasProduct, Converter={StaticResource BoolToVis}}">
                                         <StackPanel>
-                                            <Border Background="{Binding ProductFreshness, Converter={StaticResource FreshnessToBrush}}">
-                                                <Image Source="{Binding ImagePath}" MaxHeight="80" Stretch="Uniform" Margin="5"/>
+                                            <Border Height="150" Margin="1" CornerRadius="9,9,0,0">
+                                            <Border.Background>
+                                                <ImageBrush ImageSource="{Binding ImagePath}" Stretch="Fill"/>
+                                            </Border.Background>
                                             </Border>
                                             <TextBlock HorizontalAlignment="Center" FontWeight="SemiBold" TextWrapping="Wrap" TextAlignment="Left" Text="{Binding Text}"/>
                                             <TextBlock Visibility="{Binding CanSell, Converter={StaticResource BoolToVis}}" HorizontalAlignment="Center" FontSize="11" Text="{Binding ProfitText}">
@@ -318,6 +296,14 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
                     </ScrollViewer>
+                    <Grid Grid.Row="2">
+                        <!-- Messages -->
+                        <Border Margin="0" Padding="2" Background="#80D3D3D3" Style="{StaticResource BorderStyle1}">
+                        <StackPanel x:Name="MessagePanel">
+                                <TextBlock Style="{StaticResource MessageTextStyle}" Text="{Binding InfoMessage}"/>
+                        </StackPanel>
+                        </Border>
+                    </Grid>
                 </Grid>
             </Border>
 
